@@ -1,0 +1,26 @@
+From 4b1aa51e9cb60fe46bd47842a706dedc4cdf21e3 Mon Sep 17 00:00:00 2001
+From: Jaime Dias <jaimejosediasnt@gmail.com>
+Date: Fri, 14 Aug 2026 06:24:59 -0300
+Subject: [PATCH 16/19] debug(kernel): allow stale prev in busy TLSF header
+
+---
+ rom/kernel/tlsf.c | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
+
+diff --git a/rom/kernel/tlsf.c b/rom/kernel/tlsf.c
+index 676e2af969..61d4d4fa18 100644
+--- a/rom/kernel/tlsf.c
++++ b/rom/kernel/tlsf.c
+@@ -1026,8 +1026,7 @@ void tlsf_freevec(struct MemHeaderExt * mhe, APTR ptr)
+ 
+         if (valid && physical_next != fb_area->end)
+         {
+-            valid = physical_next->header.prev == fb;
+-            if (valid && FREE_BLOCK(physical_next))
++            if (FREE_BLOCK(physical_next))
+             {
+                 MAPPING_INSERT(GET_SIZE(physical_next), &next_fl, &next_sl);
+                 valid = tlsf_validate_remove(tlsf, physical_next,
+-- 
+2.43.0
+

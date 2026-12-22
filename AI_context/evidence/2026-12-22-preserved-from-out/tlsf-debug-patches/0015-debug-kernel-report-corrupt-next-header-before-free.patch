@@ -1,0 +1,73 @@
+From cc069b0b4ca12e591c5c535567d40ac11b5e7355 Mon Sep 17 00:00:00 2001
+From: Jaime Dias <jaimejosediasnt@gmail.com>
+Date: Fri, 14 Aug 2026 06:09:49 -0300
+Subject: [PATCH 15/19] debug(kernel): report corrupt next header before free
+
+---
+ rom/kernel/tlsf.c | 50 +++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 50 insertions(+)
+
+diff --git a/rom/kernel/tlsf.c b/rom/kernel/tlsf.c
+index 71d835330f..676e2af969 100644
+--- a/rom/kernel/tlsf.c
++++ b/rom/kernel/tlsf.c
+@@ -1005,6 +1005,56 @@ void tlsf_freevec(struct MemHeaderExt * mhe, APTR ptr)
+         }
+     }
+ 
++    {
++        tlsf_area_t *fb_area;
++        IPTR fb_size = GET_SIZE(fb);
++        bhdr_t *physical_next = GET_NEXT_BHDR(fb, fb_size);
++        BOOL valid = fb_size >= SIZE_ALIGN &&
++                     !(fb_size & (SIZE_ALIGN - 1));
++        int next_fl = -1;
++        int next_sl = -1;
++
++        for (fb_area = tlsf->memory_area; fb_area; fb_area = fb_area->next)
++        {
++            if ((IPTR)fb < (IPTR)fb_area->end &&
++                (IPTR)fb >= (IPTR)fb_area)
++                break;
++        }
++
++        valid = valid && fb_area && physical_next > fb &&
++                physical_next <= fb_area->end;
++
++        if (valid && physical_next != fb_area->end)
++        {
++            valid = physical_next->header.prev == fb;
++            if (valid && FREE_BLOCK(physical_next))
++            {
++                MAPPING_INSERT(GET_SIZE(physical_next), &next_fl, &next_sl);
++                valid = tlsf_validate_remove(tlsf, physical_next,
++                                             next_fl, next_sl);
++            }
++        }
++
++        if (!valid)
++        {
++            struct Task *task = SysBase->ThisTask;
++
++            bug("[Kernel:TLSF] corrupt next header before free: ptr=%p fb=%p raw_length=%08lx size=%lu flags=%lx next=%p next_raw_length=%08lx next_prev=%p bucket=%ld/%ld caller=%p task=%p '%s' idnest=%ld tdnest=%ld\n",
++                ptr, fb, (ULONG)fb->header.length, fb_size, GET_FLAGS(fb),
++                physical_next,
++                fb_area && physical_next <= fb_area->end
++                    ? (ULONG)physical_next->header.length : 0,
++                fb_area && physical_next <= fb_area->end
++                    ? physical_next->header.prev : NULL,
++                (LONG)next_fl, (LONG)next_sl,
++                __builtin_return_address(0), task,
++                task && task->tc_Node.ln_Name
++                    ? task->tc_Node.ln_Name : "<unnamed>",
++                (LONG)SysBase->IDNestCnt, (LONG)SysBase->TDNestCnt);
++            __builtin_trap();
++        }
++    }
++
+     /* Mark block as free */
+     SET_FREE_BLOCK(fb);
+ 
+-- 
+2.43.0
+

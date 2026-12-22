@@ -1,0 +1,102 @@
+From 55b55fc0c6434cd3038a062053648340b3b0972b Mon Sep 17 00:00:00 2001
+From: Jaime Dias <jaimejosediasnt@gmail.com>
+Date: Fri, 14 Aug 2026 06:54:23 -0300
+Subject: [PATCH 17/19] debug(exec): propagate FreeMem caller to TLSF
+
+---
+ rom/exec/memory_nommu.c | 13 +++++++++++++
+ rom/kernel/tlsf.c       | 20 ++++++++++++++++----
+ 2 files changed, 29 insertions(+), 4 deletions(-)
+
+diff --git a/rom/exec/memory_nommu.c b/rom/exec/memory_nommu.c
+index 90e4043d3f..3721bb6b1d 100644
+--- a/rom/exec/memory_nommu.c
++++ b/rom/exec/memory_nommu.c
+@@ -17,6 +17,10 @@
+ #include "exec_util.h"
+ #include "memory.h"
+ 
++APTR tlsf_diagnostic_freemem_caller;
++CONST_STRPTR tlsf_diagnostic_freemem_function;
++IPTR tlsf_diagnostic_freemem_size;
++
+ APTR nommu_AllocMem(IPTR byteSize, ULONG flags, struct TraceLocation *loc, struct ExecBase *SysBase)
+ {
+     APTR res = NULL;
+@@ -218,7 +222,16 @@ void nommu_FreeMem(APTR memoryBlock, IPTR byteSize, struct TraceLocation *loc, s
+                 continue;
+ 
+             if (mhe->mhe_Free)
++            {
++                tlsf_diagnostic_freemem_caller = loc ? loc->caller : NULL;
++                tlsf_diagnostic_freemem_function =
++                    loc ? loc->function : NULL;
++                tlsf_diagnostic_freemem_size = byteSize;
+                 mhe->mhe_Free(mhe, memoryBlock, byteSize);
++                tlsf_diagnostic_freemem_caller = NULL;
++                tlsf_diagnostic_freemem_function = NULL;
++                tlsf_diagnostic_freemem_size = 0;
++            }
+ 
+         }
+         else
+diff --git a/rom/kernel/tlsf.c b/rom/kernel/tlsf.c
+index 61d4d4fa18..1ed120e1c0 100644
+--- a/rom/kernel/tlsf.c
++++ b/rom/kernel/tlsf.c
+@@ -19,6 +19,10 @@
+ #undef USE_MACROS
+ 
+ #include <stddef.h>
++
++extern APTR tlsf_diagnostic_freemem_caller;
++extern CONST_STRPTR tlsf_diagnostic_freemem_function;
++extern IPTR tlsf_diagnostic_freemem_size;
+ /*
+  * Minimal alignment as required by AROS. In contrary to the default
+  * TLSF implementation, we do not allow smaller blocks here.
+@@ -991,13 +995,17 @@ void tlsf_freevec(struct MemHeaderExt * mhe, APTR ptr)
+         {
+             struct Task *task = SysBase->ThisTask;
+ 
+-            bug("[Kernel:TLSF] corrupt allocated header before free: ptr=%p fb=%p raw_length=%08lx size=%lu flags=%lx prev=%p prev_raw_length=%08lx bucket=%ld/%ld caller=%p task=%p '%s' idnest=%ld tdnest=%ld\n",
++            bug("[Kernel:TLSF] corrupt allocated header before free: ptr=%p fb=%p raw_length=%08lx size=%lu flags=%lx prev=%p prev_raw_length=%08lx bucket=%ld/%ld tlsf_caller=%p freemem_caller=%p freemem_function='%s' freemem_size=%lu task=%p '%s' idnest=%ld tdnest=%ld\n",
+                 ptr, fb, (ULONG)fb->header.length, GET_SIZE(fb),
+                 GET_FLAGS(fb), prev,
+                 tlsf_block_in_area(tlsf, prev)
+                     ? (ULONG)prev->header.length : 0,
+                 (LONG)prev_fl, (LONG)prev_sl,
+-                __builtin_return_address(0), task,
++                __builtin_return_address(0),
++                tlsf_diagnostic_freemem_caller,
++                tlsf_diagnostic_freemem_function
++                    ? tlsf_diagnostic_freemem_function : "<none>",
++                tlsf_diagnostic_freemem_size, task,
+                 task && task->tc_Node.ln_Name
+                     ? task->tc_Node.ln_Name : "<unnamed>",
+                 (LONG)SysBase->IDNestCnt, (LONG)SysBase->TDNestCnt);
+@@ -1038,7 +1046,7 @@ void tlsf_freevec(struct MemHeaderExt * mhe, APTR ptr)
+         {
+             struct Task *task = SysBase->ThisTask;
+ 
+-            bug("[Kernel:TLSF] corrupt next header before free: ptr=%p fb=%p raw_length=%08lx size=%lu flags=%lx next=%p next_raw_length=%08lx next_prev=%p bucket=%ld/%ld caller=%p task=%p '%s' idnest=%ld tdnest=%ld\n",
++            bug("[Kernel:TLSF] corrupt next header before free: ptr=%p fb=%p raw_length=%08lx size=%lu flags=%lx next=%p next_raw_length=%08lx next_prev=%p bucket=%ld/%ld tlsf_caller=%p freemem_caller=%p freemem_function='%s' freemem_size=%lu task=%p '%s' idnest=%ld tdnest=%ld\n",
+                 ptr, fb, (ULONG)fb->header.length, fb_size, GET_FLAGS(fb),
+                 physical_next,
+                 fb_area && physical_next <= fb_area->end
+@@ -1046,7 +1054,11 @@ void tlsf_freevec(struct MemHeaderExt * mhe, APTR ptr)
+                 fb_area && physical_next <= fb_area->end
+                     ? physical_next->header.prev : NULL,
+                 (LONG)next_fl, (LONG)next_sl,
+-                __builtin_return_address(0), task,
++                __builtin_return_address(0),
++                tlsf_diagnostic_freemem_caller,
++                tlsf_diagnostic_freemem_function
++                    ? tlsf_diagnostic_freemem_function : "<none>",
++                tlsf_diagnostic_freemem_size, task,
+                 task && task->tc_Node.ln_Name
+                     ? task->tc_Node.ln_Name : "<unnamed>",
+                 (LONG)SysBase->IDNestCnt, (LONG)SysBase->TDNestCnt);
+-- 
+2.43.0
+

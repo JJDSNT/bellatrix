@@ -1,0 +1,99 @@
+From 6546f06e470c479b9dd57e45c3735a1075cceea2 Mon Sep 17 00:00:00 2001
+From: Jaime Dias <jaimejosediasnt@gmail.com>
+Date: Fri, 14 Aug 2026 05:44:51 -0300
+Subject: [PATCH 13/19] debug(kernel): catch nested TLSF entry
+
+---
+ rom/kernel/tlsf.c | 41 +++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 41 insertions(+)
+
+diff --git a/rom/kernel/tlsf.c b/rom/kernel/tlsf.c
+index 4415e4c39e..c623db713b 100644
+--- a/rom/kernel/tlsf.c
++++ b/rom/kernel/tlsf.c
+@@ -530,6 +530,42 @@ static void tlsf_validate_all(struct MemHeaderExt *mhe, tlsf_t *tlsf,
+ 
+ #endif /* USE_MACROS */
+ 
++static tlsf_t *diagnostic_active_tlsf;
++static struct Task *diagnostic_active_task;
++static CONST_STRPTR diagnostic_active_operation;
++static BYTE diagnostic_active_idnest;
++static BYTE diagnostic_active_tdnest;
++
++static void tlsf_diagnostic_enter(tlsf_t *tlsf, CONST_STRPTR operation)
++{
++    if (unlikely(diagnostic_active_tlsf == tlsf))
++    {
++        struct Task *task = SysBase->ThisTask;
++
++        bug("[Kernel:TLSF] nested allocator entry: outer=%s task=%p '%s' idnest=%ld tdnest=%ld inner=%s task=%p '%s' idnest=%ld tdnest=%ld tlsf=%p\n",
++            diagnostic_active_operation, diagnostic_active_task,
++            diagnostic_active_task && diagnostic_active_task->tc_Node.ln_Name
++                ? diagnostic_active_task->tc_Node.ln_Name : "<unnamed>",
++            (LONG)diagnostic_active_idnest, (LONG)diagnostic_active_tdnest,
++            operation, task,
++            task && task->tc_Node.ln_Name ? task->tc_Node.ln_Name : "<unnamed>",
++            (LONG)SysBase->IDNestCnt, (LONG)SysBase->TDNestCnt, tlsf);
++        __builtin_trap();
++    }
++
++    diagnostic_active_tlsf = tlsf;
++    diagnostic_active_task = SysBase->ThisTask;
++    diagnostic_active_operation = operation;
++    diagnostic_active_idnest = SysBase->IDNestCnt;
++    diagnostic_active_tdnest = SysBase->TDNestCnt;
++}
++
++static void tlsf_diagnostic_leave(tlsf_t *tlsf)
++{
++    if (diagnostic_active_tlsf == tlsf)
++        diagnostic_active_tlsf = NULL;
++}
++
+ void * tlsf_malloc(struct MemHeaderExt *mhe, IPTR size, ULONG *flags)
+ {
+     tlsf_t *tlsf = (tlsf_t *)mhe->mhe_UserData;
+@@ -547,6 +583,7 @@ void * tlsf_malloc(struct MemHeaderExt *mhe, IPTR size, ULONG *flags)
+     if (((ULONG)(IPTR)mhe->mhe_MemHeader.mh_First) & MEMF_SEM_PROTECTED)
+         ObtainSemaphore((struct SignalSemaphore *)mhe->mhe_MemHeader.mh_Node.ln_Name);
+ 
++    tlsf_diagnostic_enter(tlsf, "malloc");
+     entry_task = SysBase->ThisTask;
+     entry_tdnest = SysBase->TDNestCnt;
+     tlsf_validate_all(mhe, tlsf, "MALLOC entry");
+@@ -596,6 +633,7 @@ void * tlsf_malloc(struct MemHeaderExt *mhe, IPTR size, ULONG *flags)
+         /* No block? FAILURE! */
+         if (!b)
+         {
++            tlsf_diagnostic_leave(tlsf);
+             if (((ULONG)(IPTR)mhe->mhe_MemHeader.mh_First) & MEMF_SEM_PROTECTED)
+                 ReleaseSemaphore((struct SignalSemaphore *)mhe->mhe_MemHeader.mh_Node.ln_Name);
+ 
+@@ -659,6 +697,7 @@ void * tlsf_malloc(struct MemHeaderExt *mhe, IPTR size, ULONG *flags)
+     mhe->mhe_MemHeader.mh_Free = tlsf->free_size;
+ 
+     tlsf_validate_all(mhe, tlsf, "MALLOC exit");
++    tlsf_diagnostic_leave(tlsf);
+ 
+     if (((ULONG)(IPTR)mhe->mhe_MemHeader.mh_First) & MEMF_SEM_PROTECTED)
+         ReleaseSemaphore((struct SignalSemaphore *)mhe->mhe_MemHeader.mh_Node.ln_Name);
+@@ -926,6 +965,7 @@ void tlsf_freevec(struct MemHeaderExt * mhe, APTR ptr)
+     if (sem_protected)
+         ObtainSemaphore((struct SignalSemaphore *)mhe->mhe_MemHeader.mh_Node.ln_Name);
+ 
++    tlsf_diagnostic_enter(tlsf, "free");
+     tlsf_validate_all(mhe, tlsf, "FREE entry");
+ 
+     if (unlikely(!tlsf_block_in_area(tlsf, fb)))
+@@ -960,6 +1000,7 @@ void tlsf_freevec(struct MemHeaderExt * mhe, APTR ptr)
+     }
+ 
+     tlsf_validate_all(mhe, tlsf, "FREE exit");
++    tlsf_diagnostic_leave(tlsf);
+ 
+     if (sem_protected)
+         ReleaseSemaphore((struct SignalSemaphore *)mhe->mhe_MemHeader.mh_Node.ln_Name);
+-- 
+2.43.0
+

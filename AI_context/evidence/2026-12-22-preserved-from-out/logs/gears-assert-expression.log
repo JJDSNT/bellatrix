@@ -1,0 +1,307 @@
+[2J[BOOT] Booting Emu68 runtime/AArch64 BigEndian
+[BOOT] Machine: Raspberry Pi 3 Model B
+[BOOT] Boot address is 0xffffff80000800a0
+[BOOT] Build ID: ae8be7289431ddc359d55e091327583ca3e30f8b
+[BOOT] ARM stack top at 0xffffff8000080000
+[BOOT] Bootstrap ends at 0xffffff800088a000
+[BOOT] Kernel args (0x0000000008200000)
+[BOOT] Disassembler set up
+[BOOT] VC4 framebuffer memory: 0x0000000036e00000-0x0000000037dfffff (16 MiB)
+[BOOT] Unicam framebuffer memory: 0x0000000036a00000-0x0000000036bfffff (2 MiB)
+[BOOT] System memory: 0x0000000000000000-0x00000000347fffff (840 MiB)
+[BOOT] Local memory pools:
+[BOOT]    SYS:        0xffffff800088a000 - 0xffffff8001ffffff (size: 24024 KiB)
+[BOOT]    JIT (m68k): 0xffffffe000000000 - 0xffffffe003ffffff (size: 65536 KiB)
+[BOOT] Moving kernel from 0x0000000000000000 to 0x0000000034800000
+[BOOT] Top of RAM (32bit): 34800000
+[BOOT] Kernel moved, MMU tables updated
+[BOOT] MMU tables at 0x0000000034c63000 and 0x0000000034c62000
+[BOOT] TLB invalidated
+[BOOT] Calling init function @ 0xffffff80001a52c0
+[BOOT] Calling init function @ 0xffffff80001a53e0
+[BOOT] Found Legacy INTC @ 0x00000000f3000000
+[BOOT] Setting IRQ routing to core 0
+[BOOT] Enabling PMU and Timer interrupts on core 0
+[BOOT] Enabling Timer interrupts on core 3
+[BOOT] Disabling mailbox interrupts
+[BOOT] Waking up CPU 1
+[BOOT] Started CPU1
+[BOOT] Boot address set to 0x0000000034880420, stack at 0xffffff80009fa7c0
+[BOOT] Waking up CPU 2
+[BOOT] Started CPU2
+[BOOT] Boot address set to 0x0000000034880420, stack at 0xffffff8000a0a7d0
+[BOOT] Waking up CPU 3
+[BOOT] Started CPU3
+[BOOT] Boot address set to 0x0000000034880420, stack at 0xffffff8000a1a7e0
+[BOOT] VBAR set to 0xffffff80001a5800
+[BOOT] Timer frequency: 62500 kHz
+[BOOT] PMCR=41033005
+[BOOT] Platform post init
+[BOOT] ARM Clock at 700 MHz
+[BOOT] CORE Clock at 350 MHz
+[BOOT] VC4 memory: 0x000000003c000000-0x000000003fffffff
+[BOOT] Display size is 640x480
+[BOOT] Framebuffer @ 3c100000
+[BOOT] Logo start coordinate: 228x174, size: 183x132
+[BOOT] Loading ELF executable from 0xffffff80008b26a0-0xffffff80009e8f84 to 0x0000000034600000
+[BOOT] Adjusting memory blocks (Emu68 keeps up to 0x0000000002000000)
+[BOOT]   0x0000000000000000 - 0x00000000347fffff Raising past Emu68's own memory to 0x0000000002000000 - 0x00000000347fffff Trimming to 0x0000000002000000 - 0x00000000345fffff
+[CACHE] Cache setup. Cache sizeof=22016
+[CACHE] Way count: 8, Set count: 128
+[CACHE] ICache @ 0xffffff80008b26a0, DCache @ 0xffffff80008b7cb0
+[ICache] Initializing caches
+[ICache] Setting up LRU
+[ICache] Setting up ICache
+[ICache] ICache array at 0xffffff800046ff98
+[BELLATRIX] machine map, 2 regions:
+[BELLATRIX]   $00000000-$00000fff DIRECT   vectors + AbsExecBase (host $00000000)
+[BELLATRIX]   $00001000-$00ffffff UNMAPPED classic domain, unclassified
+[JIT]
+[JIT] M68K Context:
+[JIT]     D0 = 0x00000500    D1 = 0x00000280    D2 = 0x000001e0    D3 = 0x0021a984
+[JIT]     D4 = 0xb0071115    D5 = 0x00000000    D6 = 0x00000000    D7 = 0x00000000
+[JIT]     A0 = 0x3c100000    A1 = 0x00000000    A2 = 0x00000000    A3 = 0x00000000
+[JIT]     A4 = 0x00000000    A5 = 0x00000000    A6 = 0x347ea000    A7 = 0x00000000
+[JIT]     PC = 0x34600000    SR = T0|S.|IPM7|.....
+[JIT]     CACR=0x00000000    VBR= 0x00000000
+[JIT]     USP= 0x00000000    MSP= 0x00000000    ISP= 0x345feffc
+[JIT]     FP0 = 7fffffffffffffff (NaN)    FP1 = 7fffffffffffffff (NaN)
+[JIT]     FP2 = 7fffffffffffffff (NaN)    FP3 = 7fffffffffffffff (NaN)
+[JIT]     FP4 = 7fffffffffffffff (NaN)    FP5 = 7fffffffffffffff (NaN)
+[JIT]     FP6 = 7fffffffffffffff (NaN)    FP7 = 7fffffffffffffff (NaN)
+[JIT]     FPSR=0x00000000    FPIAR=0x00000000   FPCR=0x0000
+[JIT] Let it go...
+[BootUI] STARTING BELLATRIX...
+[AROS/Emu68] native m68k bootstrap
+[AROS/Emu68] heap 0x02000000-0x345fffff
+[BELLATRIX] bus R16 addr=00e80000 pc=346003f2 [classic domain, unclassified] (#1)
+[BootUI] STARTING EXEC...
+[AROS/Emu68] ExecBase ready
+[BootUI] INITIALIZING SYSTEM...
+[AROS/Emu68] InitCode SINGLETASK
+[AROS/Emu68] kernel init hooks begin
+[AROS/Emu68] kernel init hooks complete
+[InitResident] debug.library: MakeLibrary 0 ms, calling init @ 0x34638564
+[BootUI] STARTING KERNEL...
+[AROS/Emu68] kernel.resource ready
+[BootUI] LOADING SYSTEM...
+[AROS/Emu68] InitCode COLDSTART in user mode
+[AROS/Emu68] platform timer enabled
+[AROS/Emu68] supervisor stack swapped
+[InitResident] utility.library: MakeLibrary 0 ms, calling init @ 0x34632b8a
+[InitResident] aros.library: MakeLibrary 0 ms, calling init @ 0x346381a0
+[InitResident] oop.library: MakeLibrary 0 ms, calling init @ 0x34634192
+[InitResident] hiddclass.hidd: MakeLibrary 0 ms, calling init @ 0x34636a12
+[BTUART] ready: PL011=0xf2201000 clock=3000000 mbox=yes
+[InitResident] battclock.resource: MakeLibrary 0 ms, calling init @ 0x3463b748
+[InitResident] gfx.hidd: MakeLibrary 8 ms, calling init @ 0x3463cbb8
+[InitResident] graphics.library: MakeLibrary 1 ms, calling init @ 0x3465363e
+[InitResident] layers.library: MakeLibrary 1 ms, calling init @ 0x34664f8e
+[InitResident] timer.device: MakeLibrary 0 ms, calling init @ 0x34631ff0
+[InitResident] inputclass.hidd: MakeLibrary 0 ms, calling init @ 0x3466aee6
+[InitResident] keyboard.hidd: MakeLibrary 0 ms, calling init @ 0x3466bbde
+[InitResident] mouse.hidd: MakeLibrary 0 ms, calling init @ 0x3466c488
+[InitResident] keyboard.device: MakeLibrary 0 ms, calling init @ 0x3466d17c
+[InitResident] gameport.device: MakeLibrary 0 ms, calling init @ 0x3466dcb8
+[InitResident] keymap.library: MakeLibrary 0 ms, calling init @ 0x34669ae8
+[InitResident] partition.library: MakeLibrary 0 ms, calling init @ 0x3469e88c
+[InitResident] input.device: MakeLibrary 0 ms, calling init @ 0x3466e8cc
+[InitResident] intuition.library: MakeLibrary 2 ms, calling init @ 0x3467686c
+[InitResident] fbgfx.hidd: MakeLibrary 0 ms, calling init @ 0x34651ad0
+[FBGfx] 640x480 16bpp linear FB @ 0x3c100000, pitch 1280, byte-swapped
+[InitResident] console.device: MakeLibrary 0 ms, calling init @ 0x3466f928
+[InitResident] sdcard.device: MakeLibrary 0 ms, calling init @ 0x346a54b8
+[SDHost] DMA channel 8, bounce 0208e240 (64 KB)
+[SDBus00] MMC0: [256MB Capacity]
+[DMA:probe] allocated channel 9
+[DMA:probe] released channel 9
+[DOSBoot:bootscan] CheckPartitions('MMC0')
+[DOSBoot:bootscan] CheckPartitions: handler seglist = 0, handler = 
+[DOSBoot:bootscan] CheckPartitions: checking sdcard.device:0
+[DOSBoot:bootscan] AddPartitionVolume()
+[DOSBoot:bootscan] AddPartitionVolume: MBR/EBR partition
+[DOSBoot:bootscan] AddPartitionVolume: Partition name: SDCARD0P0
+[DOSBoot:bootscan] AddPartitionVolume: AddBootNode(SDCARD0P0, 0, 0x46415402, NULL)
+[SDBus00] controller interrupt is being delivered
+[ELF Loader] exec section 1 at 0x04212334, 66 KB
+[InitResident] icon.library: MakeLibrary 0 ms, calling init @ 0x042123d4
+[InitResident] vcgfx.hidd: MakeLibrary 0 ms, calling init @ 0x04241fb8
+[ELF Loader] exec section 1 at 0x0425b104, 195 KB
+[ELF Loader] 339 KB in 18 reads: read 1551 ms, relocate 50 ms over 4 sections
+[LDInit] stdc.library: romtag found after 1730 ms, 0 segments (0 KB) scanned
+[InitResident] stdc.library: MakeLibrary 10 ms, calling init @ 0x0425b13a
+[InitResident] locale.library: MakeLibrary 0 ms, calling init @ 0x0424e00a
+[InitResident] iffparse.library: MakeLibrary 0 ms, calling init @ 0x042567b4
+[InitResident] stdc.library: init returned after 1599 ms
+[LDInit] stdc.library: InitResident 1620 ms
+[VideoCoreGfx] handover: 0 boot display(s) retired
+FMOVEM
+FMOVE to REG
+FMOVE to MEM
+[BootUI] [00:28.715] retargeted to RGB32 framebuffer
+[VC4HVS] no HVS found (ID=0x00000000) - QEMU or unmapped, skipping
+[VideoCoreGfx] assembling off-scanout (front page 0x3c100000, rendering to 0x3c22c000) so the boot presentation can stay
+[BootUI] [00:29.952] display owned by a native driver
+[InitResident] vcgfx.hidd: init returned after 7888 ms
+[LDInit] vcgfx.hidd: InitResident 7906 ms
+[InitResident] gadtools.library: MakeLibrary 0 ms, calling init @ 0x043b9b72
+[InitResident] workbench.library: MakeLibrary 0 ms, calling init @ 0x043ce89a
+[BootUI] STARTING DOS...
+[LDDemon] OpenLibrary("setpatch.library", 41) opened but returned NULL
+[InitResident] poseidon.library: MakeLibrary 0 ms, calling init @ 0x0452ee94
+[InitResident] asixeth.class: MakeLibrary 0 ms, calling init @ 0x04574f14
+[InitResident] moschipeth.class: MakeLibrary 0 ms, calling init @ 0x0458677c
+[InitResident] bluetooth.class: MakeLibrary 0 ms, calling init @ 0x0457c4f4
+[InitResident] hubss.class: MakeLibrary 0 ms, calling init @ 0x04581734
+[InitResident] lan78xx.class: MakeLibrary 0 ms, calling init @ 0x0459873c
+[ELF Loader] exec section 1 at 0x046c08dc, 90 KB
+[InitResident] bluetooth.library: MakeLibrary 7 ms, calling init @ 0x046c097c
+[InitResident] ethwrap.class: MakeLibrary 0 ms, calling init @ 0x046e6c3c
+[InitResident] cdceth.class: MakeLibrary 11 ms, calling init @ 0x046f794c
+[InitResident] printer.class: MakeLibrary 0 ms, calling init @ 0x046afe5c
+[InitResident] serialcp210x.class: MakeLibrary 0 ms, calling init @ 0x046b46dc
+[InitResident] rawwrap.class: MakeLibrary 0 ms, calling init @ 0x046fed6c
+[InitResident] rndis.class: MakeLibrary 7 ms, calling init @ 0x04704484
+[InitResident] felsunxi.class: MakeLibrary 0 ms, calling init @ 0x04715164
+[ELF Loader] exec section 1 at 0x04722b44, 263 KB
+[ELF Loader] 388 KB in 18 reads: read 1744 ms, relocate 70 ms over 4 sections
+[LDInit] muimaster.library: romtag found after 2433 ms, 0 segments (0 KB) scanned
+[InitResident] muimaster.library: MakeLibrary 0 ms, calling init @ 0x04722be4
+[InitResident] coolimages.library: MakeLibrary 0 ms, calling init @ 0x04717e64
+[InitResident] cybergraphics.library: MakeLibrary 0 ms, calling init @ 0x0471c444
+[InitResident] rexxsyslib.library: MakeLibrary 8 ms, calling init @ 0x0488468c
+[InitResident] commodities.library: MakeLibrary 0 ms, calling init @ 0x04888b3c
+[InitResident] diskfont.library: MakeLibrary 8 ms, calling init @ 0x0488e03c
+[ELF Loader] exec section 1 at 0x0489932c, 80 KB
+[InitResident] asl.library: MakeLibrary 0 ms, calling init @ 0x048998d2
+[InitResident] datatypes.library: MakeLibrary 0 ms, calling init @ 0x048c7f74
+[InitResident] muiscreen.library: MakeLibrary 8 ms, calling init @ 0x048d151c
+[InitResident] muimaster.library: init returned after 6500 ms
+[LDInit] muimaster.library: InitResident 6532 ms
+[InitResident] felsunxi.class: init returned after 11084 ms
+[LDInit] felsunxi.class: InitResident 11104 ms
+[InitResident] bthid.class: MakeLibrary 0 ms, calling init @ 0x048d66ac
+[InitResident] dfu.class: MakeLibrary 0 ms, calling init @ 0x048d9a64
+[ELF Loader] exec section 1 at 0x048e0774, 82 KB
+[InitResident] hid.class: MakeLibrary 2 ms, calling init @ 0x048e0814
+[InitResident] massstorage.class: MakeLibrary 0 ms, calling init @ 0x0459de4c
+[InitResident] usbaudio.class: MakeLibrary 0 ms, calling init @ 0x0456a644
+[InitResident] stir4200.class: MakeLibrary 0 ms, calling init @ 0x0457044c
+[InitResident] bootkeyboard.class: MakeLibrary 13 ms, calling init @ 0x04710374
+[InitResident] bootmouse.class: MakeLibrary 0 ms, calling init @ 0x045b6a5c
+[InitResident] ptp.class: MakeLibrary 0 ms, calling init @ 0x045aca54
+[InitResident] pegasus.class: MakeLibrary 0 ms, calling init @ 0x045b9464
+[InitResident] cdcacm.class: MakeLibrary 0 ms, calling init @ 0x045c8674
+[InitResident] egalaxtouch.class: MakeLibrary 0 ms, calling init @ 0x045cc57c
+[InitResident] serialpl2303.class: MakeLibrary 0 ms, calling init @ 0x045bf674
+[InitResident] palmpda.class: MakeLibrary 0 ms, calling init @ 0x045c30cc
+[InitResident] hub.class: MakeLibrary 0 ms, calling init @ 0x045cfd84
+[InitResident] simplemidi.class: MakeLibrary 0 ms, calling init @ 0x045d57e4
+[InitResident] dm9601eth.class: MakeLibrary 5 ms, calling init @ 0x045daf0c
+[BootUI] STARTING SERVICES...
+[SDHost00] 512 cmds, 7848 blocks (3924 KB)
+[InitResident] usb2otg.device: MakeLibrary 0 ms, calling init @ 0x0461620e
+[USB2OTG] HS OTG Core Release: OT2.94a
+[USB2OTG] Architecture: 2 - Internal DMA
+[USB2OTG] HS OTG USB Driver Initialised
+[USB2OTG] Init: Core soft reset, GRSTCTL=80000000
+[USB2OTG] Init: CSFTRST written, GRSTCTL=80000000
+[USB2OTG] Init: Core reset complete, GRSTCTL=80000000
+[USB2OTG] Host clock: 30-60Mhz (default)
+[USB2OTG] Init: Halting 8 host channels
+[USB2OTG] Init: No device connected on port!
+[InitResident] rtlbtv2.fwl: MakeLibrary 0 ms, calling init @ 0x04655abc
+[InitResident] rtlbtv1.fwl: MakeLibrary 0 ms, calling init @ 0x04656a44
+[InitResident] decorator.library: MakeLibrary 0 ms, calling init @ 0x045faef4
+[InitResident] decortheme.library: MakeLibrary 0 ms, calling init @ 0x04b2009c
+[InitResident] png.datatype: MakeLibrary 0 ms, calling init @ 0x04b1a57e
+[InitResident] picture.datatype: MakeLibrary 0 ms, calling init @ 0x04c2ee9a
+[InitResident] dos64.library: MakeLibrary 0 ms, calling init @ 0x04c38cd2
+[ELF Loader] exec section 1 at 0x04c45bcc, 107 KB
+[InitResident] png.library: MakeLibrary 1 ms, calling init @ 0x04c45c3e
+[InitResident] z1.library: MakeLibrary 0 ms, calling init @ 0x04c6e55e
+[ELF Loader] exec section 1 at 0x04c83d04, 92 KB
+[InitResident] posixc.library: MakeLibrary 2 ms, calling init @ 0x04c83d76
+[InitResident] z1.library: init returned after 2604 ms
+[LDInit] z1.library: InitResident 2621 ms
+[InitResident] png.library: init returned after 4424 ms
+[LDInit] png.library: InitResident 4462 ms
+[InitResident] png.datatype: init returned after 8776 ms
+[LDInit] png.datatype: InitResident 8805 ms
+FMUL
+FBcc
+FCMP
+FADD
+FMOVE from SPECIAL
+FMOVE to SPECIAL
+FDIV
+[InitResident] kms.library: MakeLibrary 0 ms, calling init @ 0x054514b2
+[InitResident] gl.library: MakeLibrary 0 ms, calling init @ 0x054528b8
+[GL] Gl_LibInit()
+[GL] Gl_LibInit: base @ 0x043cd20c, SysBase @ 0x020012e0
+[GL] Gl_LibInit: DOSBase @ 0x020a36b0
+[GL] SetupGLVarNotification()
+[GL] GetGLVarPath()
+[GL] GetGLVarPath: using 'RAM Disk:ENV/sys/GL'
+[GL] SetupGLVarNotification: FS Notification Proc @ 0x0206f4b4 for 'RAM Disk:ENV/sys/GL'
+[GL] SetupGLVarNotification: MsgPort @ 0x0206f510
+[GL] gl_EnvNotifyProc()
+[GL] SetupGLVarNotification: Started FS Notification for 'RAM Disk:ENV/sys/GL'
+[GL] GetGLVar()
+[GL] GetGLVar: using 'mesa3dgl20-0.library' for mesa3dgl20-0
+[GL] GL_1_Gl_LibOpen()
+[GL] GL_1_Gl_LibOpen: Attempting to use 'mesa3dgl20-0.library' version 0
+[SDHost00] 1024 cmds, 8020 KB, 4096 KB in 106138 ms = 38 KB/s  [wait 79 ms, cache 185 ms, copy 1 ms]
+[SDHost00]   command total 29742 ms of which transfer 79 ms
+[SDHost00]   direct 502, bounced 7 unaligned + 0 unreachable
+[SDHost00] 1536 cmds, 12116 KB, 4096 KB in 17268 ms = 237 KB/s  [wait 20 ms, cache 82 ms, copy 0 ms]
+[SDHost00]   command total 15851 ms of which transfer 20 ms
+[SDHost00]   direct 758, bounced 7 unaligned + 0 unreachable
+[ELF Loader] exec section 3358 at 0x0b69f9ec, 3840 KB
+[SDHost00] 2048 cmds, 16212 KB, 4096 KB in 29038 ms = 141 KB/s  [wait 31 ms, cache 73 ms, copy 0 ms]
+[SDHost00]   command total 16489 ms of which transfer 31 ms
+[SDHost00]   direct 1014, bounced 7 unaligned + 0 unreachable
+[ELF Loader] 10301 KB in 6844 reads: read 48119 ms, relocate 1852 ms over 2612 sections
+[LDInit] mesa3dgl20-0.library: romtag found after 32610 ms, 0 segments (0 KB) scanned
+[InitResident] mesa3dgl20-0.library: MakeLibrary 1 ms, calling init @ 0x0b69fa8c
+[InitResident] gallium.library: MakeLibrary 0 ms, calling init @ 0x0b46a084
+[InitResident] gallium.hidd: MakeLibrary 0 ms, calling init @ 0x0b46dd36
+[InitResident] stdcio.library: MakeLibrary 0 ms, calling init @ 0x0b57b7ce
+[InitResident] mesa3dgl20-0.library: init returned after 3166 ms
+[LDInit] mesa3dgl20-0.library: InitResident 3189 ms
+[VC4HVS] no HVS found (ID=0x00000000) - QEMU or unmapped, skipping
+[BootUI] [04:59.415] retargeted to RGB32 framebuffer
+[VideoCoreGfx] assembling off-scanout (front page 0x3c100000, rendering to 0x3c22c000) so the boot presentation can stay
+[BootUI] [05:02.720] display takeover
+[ELF Loader] exec section 1 at 0x0c604340, 172 KB
+[ELF Loader] 435 KB in 17 reads: read 1816 ms, relocate 70 ms over 3 sections
+[LDInit] vc4gallium.hidd: romtag found after 1312 ms, 0 segments (0 KB) scanned
+[InitResident] vc4gallium.hidd: MakeLibrary 141 ms, calling init @ 0x0c604534
+[VC4Gallium] V3D clock: current=700000000 Hz max=700000000 Hz
+[VC4Gallium] V3D not found (IDENT0=0x00000000)
+[VC4Gallium] V3D initialization failed — GPU may be in use by firmware. Continuing without 3D.
+[VC4Gallium] V3D hardware not available
+[ELF Loader] exec section 1 at 0x0cb2f87c, 569 KB
+[ELF Loader] 996 KB in 18 reads: read 4180 ms, relocate 146 ms over 4 sections
+[LDInit] softpipe.hidd: romtag found after 4596 ms, 0 segments (0 KB) scanned
+[InitResident] softpipe.hidd: MakeLibrary 0 ms, calling init @ 0x0cb2fa72
+FSUB
+FTST
+FScc
+[SoftPipe] HiddSoftpipe_IsFormatSupported: fmt #108
+[SoftPipe] HiddSoftpipe_CreateDisplaytarget: fmt #1
+FNEG
+FABS
+FSQRT
+Assertion ((uintptr_t)&ptr[1] % SUBALLOC_ALIGNMENT == 0) failed in /home/jaime/bellatrix/out/build/aros/bin/emu68-m68k/Ports/mesa/mesa-20.0.8/src/util/ralloc.c:684
+[STDC:Shared] __stdc_jmp2exit: exit without startup: normal=1 code=10 caller=042836e6 origin=04c8836e
+
+################################################################################
+#                               Software Failure!                              #
+#                 Task : 0x04233ABC - SYS:Extras/Demos/GL/gears                #
+#                     Error: 0x80080000 - Unknown CPU error                    #
+################################################################################
+PC   : 0x0425EB40
+Module stdc.library Segment 1 .text (0x0425B104) Offset 0x00003A3C
+Function __stdc_jmp2exit (0x0425EAEC) Offset 0x00000054
+################################################################################

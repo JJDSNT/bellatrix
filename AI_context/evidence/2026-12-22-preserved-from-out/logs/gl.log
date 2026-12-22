@@ -1,0 +1,26 @@
+[LDDemon] OpenLibrary("fd.library", 0) opened but returned NULL
+[LDDemon] OpenLibrary("fd.library", 0) opened but returned NULL
+[Mesa] fixed-function fragment link: status=1 linked=0f1b3f50 program=0f1b3fb8 log=
+[Mesa] fixed-function fragment link: status=1 linked=0f1cfc00 program=0f1d1278 log=
+[Mesa] fixed-function fragment link: status=1 linked=0f1eda30 program=0f1ef0a8 log=
+[Mesa] fixed-function fragment link: status=1 linked=0f20ea50 program=0f2100a0 log=
+[Mesa] fixed-function fragment link: status=1 linked=0f223e48 program=0f223eb0 log=
+[VC4Gallium] OUTOMEM: fed overspill BO (0xfd642000, 640KB) PCS=0x00000001 INTCTL=0x00000004 CT0CA=0x0a82e000 BFC=0 RFC=0
+[VC4Gallium] v3d_wait_seqno TIMEOUT: want seqno=1 fin=0 — resetting CT0/CT1 and aborting
+[VC4Gallium]   PCS=0x00000001 CT0: CS=0x00000024 CA=0xfebec08d EA=0xfebec0e7
+[VC4Gallium]   CT1: CS=0x00000004 CA=0x00000000 EA=0x00000000 pending_render=1
+[VC4Gallium]   BFC=0 RFC=0 INTCTL=0x00000000 ERRSTAT=0x00005000 SRQCS=0x00000000
+[VC4Gallium]   BPCA=0xfd6e6a00 BPCS=0x000fe000 BPOA=0xfd642000 BPOS=0x000a0000 handed=1 cnt: oom=1 fl=0 fr=0
+[VC4Gallium]   last submit: seqno=1 rcl=0xfe811000+1556 bin=240 640x480 tiles x=0..9 y=0..7 cw=17 zsw=18
+[VC4Gallium]   rcl[0000]: 72 ff ff ff ff ff ff ff ff ff ff ff 00 00 73 00
+[VC4Gallium]   rcl[0016]: 00 1c 00 00 00 00 00 00 71 00 d0 ab fe 80 02 e0
+[VC4Gallium]   rcl[0032]: 01 04 00 73 00 00 08 11 00 40 6e fd 1c 12 20 00
+[VC4Gallium]   rcl[0048]: 00 99 fe 73 00 00 18 73 01 00 11 20 40 6e fd 1c
+[VC4Gallium]   rcl[0064]: 12 20 00 00 99 fe 73 01 00 18 73 02 00 11 40 40
+[VC4Gallium]   rcl[0080]: 6e fd 1c 12 20 00 00 99 fe 73 02 00 18 73 03 00
+[VC4Gallium]   rcl[1524]: 6e fd 1c 12 20 00 00 99 fe 73 08 07 18 73 09 07
+[VC4Gallium]   rcl[1540]: 11 e0 49 6e fd 1c 12 20 00 00 99 fe 73 09 07 19
+[VC4Gallium]   tile0[00]: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+[VC4Gallium]   tile0[16]: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+[VC4Gallium] set_overlay #1: bo=2 640x480 at 10,25 active=1
+[Mesa] fixed-function fragment link: status=1 linked=0f2f7a48 program=0f2f90c0 log=

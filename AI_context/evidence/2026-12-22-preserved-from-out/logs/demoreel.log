@@ -1,0 +1,70 @@
+[BELLATRIX:LIVE] pc=044f7840 sr=2608 arm=0 ipl=0
+[VCGFX:CUR] pos #1408 1085,704 visible=1 hvs=1 buf=1 base=3648 curoff=21
+[BELLATRIX:LIVE] pc=044f4a3e sr=2604 arm=0 ipl=0
+FRESTORE
+[InitResident] audio.device: MakeLibrary 0 ms, calling init @ 0x0730ef2c
+[rigel] event=audio_per_write f0=00000000 f1=00000064 f2=00000064
+[rigel] event=audio_per_write f0=00000001 f1=00000064 f2=00000064
+[rigel] event=audio_per_write f0=00000002 f1=00000064 f2=00000064
+[rigel] event=audio_per_write f0=00000003 f1=00000064 f2=00000064
+[rigel] event=audio_per_write f0=00000000 f1=00000064 f2=00000064
+[rigel] event=audio_per_write f0=00000001 f1=00000064 f2=00000064
+[rigel] event=audio_per_write f0=00000002 f1=00000064 f2=00000064
+[rigel] event=audio_per_write f0=00000003 f1=00000064 f2=00000064
+[rigel] event=audio_per_write f0=00000000 f1=00000165 f2=00000165
+[rigel] event=audio_per_write f0=00000001 f1=00000165 f2=00000165
+[rigel] event=audio_per_write f0=00000002 f1=00000165 f2=00000165
+[rigel] event=audio_per_write f0=00000003 f1=00000165 f2=00000165
+[rigel] event=audio_per_write f0=00000000 f1=00000064 f2=00000064
+[rigel] event=audio_per_write f0=00000001 f1=00000064 f2=00000064
+[rigel] event=audio_per_write f0=00000002 f1=00000064 f2=00000064
+[rigel] event=audio_per_write f0=00000003 f1=00000064 f2=00000064
+[rigel] event=audio_per_write f0=00000000 f1=00000064 f2=00000064
+[rigel] event=audio_per_write f0=00000001 f1=00000064 f2=00000064
+[rigel] event=audio_per_write f0=00000002 f1=00000064 f2=00000064
+[rigel] event=audio_per_write f0=00000003 f1=00000064 f2=00000064
+[BELLATRIX:LIVE] pc=07306e8e sr=0000 arm=0 ipl=0
+[JIT] Time spent in m68k mode: 217085442 us
+[JIT] Back from translated code.
+[JIT]
+[JIT] M68K Context:
+[JIT]     D0 = 0x00000061    D1 = 0x00000000    D2 = 0x00020000    D3 = 0x074d94c0
+[JIT]     D4 = 0x00000020    D5 = 0x0203b940    D6 = 0x0001a988    D7 = 0x07300000
+[JIT]     A0 = 0x000060ca    A1 = 0x073066e0    A2 = 0x074d94c0    A3 = 0x0203b81c
+[JIT]     A4 = 0x0203b81c    A5 = 0x07301ae4    A6 = 0x00000000    A7 = 0x02020608
+[JIT]     PC = 0x00000000    SR = T0|S.|IPM0|.....
+[JIT]     CACR=0x00000000    VBR= 0x00000000
+[JIT]     USP= 0x07301a8c    MSP= 0x00000000    ISP= 0x02020608
+[JIT]     FP0 = 0000000000000000 (0.00000E0)    FP1 = 7fffffffffffffff (NaN)
+[JIT]     FP2 = 7fffffffffffffff (NaN)    FP3 = 7fffffffffffffff (NaN)
+[JIT]     FP4 = 7fffffffffffffff (NaN)    FP5 = 7fffffffffffffff (NaN)
+[JIT]     FP6 = 7fffffffffffffff (NaN)    FP7 = 7fffffffffffffff (NaN)
+[JIT]     FPSR=0x04000000    FPIAR=0x00000000   FPCR=0x0000
+[ICache] In total 43732 units (13686216 bytes) in cache
+[ICache] Mean ARM instructions per m68k instruction: 3.21
+[ICache] Mean total ARM instructions per m68k instruction: 3.58
+[JIT] Number of m68k instructions executed (rough): 3440361971
+[JIT] Number of ARM cpu cycles consumed: 140056255158
+[BELLATRIX:LIVE] pc=00000000 sr=2000 arm=1 ipl=0
+[BELLATRIX:LIVE] pc=00000000 sr=2000 arm=1 ipl=0
+[BELLATRIX:RIGEL:CENSUS] frame=13000 256x256 pitch=4096 bg=00000000 non-bg=0/1369 sum=00000000 flags=00
+[BELLATRIX:LIVE] pc=00000000 sr=2000 arm=1 ipl=0
+[BELLATRIX:LIVE] pc=00000000 sr=2000 arm=1 ipl=0
+[BELLATRIX:LIVE] pc=00000000 sr=2000 arm=1 ipl=0
+[BELLATRIX:LIVE] pc=00000000 sr=2000 arm=1 ipl=0
+[BELLATRIX:LIVE] pc=00000000 sr=2000 arm=1 ipl=0
+[BELLATRIX:LIVE] pc=00000000 sr=2000 arm=1 ipl=0
+[BELLATRIX:LIVE] pc=00000000 sr=2000 arm=1 ipl=0
+[BELLATRIX:LIVE] pc=00000000 sr=2000 arm=1 ipl=0
+[BELLATRIX:LIVE] pc=00000000 sr=2000 arm=1 ipl=0
+[BELLATRIX:LIVE] pc=00000000 sr=2000 arm=1 ipl=0
+[BELLATRIX:LIVE] pc=00000000 sr=2000 arm=1 ipl=0
+[BELLATRIX:LIVE] pc=00000000 sr=2000 arm=1 ipl=0
+[BELLATRIX:LIVE] pc=00000000 sr=2000 arm=1 ipl=0
+[BELLATRIX:LIVE] pc=00000000 sr=2000 arm=1 ipl=0
+[BELLATRIX:LIVE] pc=00000000 sr=2000 arm=1 ipl=0
+[BELLATRIX:LIVE] pc=00000000 sr=2000 arm=1 ipl=0
+[BELLATRIX:RIGEL:CENSUS] frame=14000 256x256 pitch=4096 bg=00000000 non-bg=0/1369 sum=00000000 flags=00
+[BELLATRIX:LIVE] pc=00000000 sr=2000 arm=1 ipl=0
+[BELLATRIX:LIVE] pc=00000000 sr=2000 arm=1 ipl=0
+[BELLATRIX:LIVE] pc=00000000 sr=2000 arm=1 ipl=0

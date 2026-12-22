@@ -1,0 +1,213 @@
+[2J[BOOT] Booting Emu68 runtime/AArch64 BigEndian
+[BOOT] Machine: Raspberry Pi 3 Model B
+[BOOT] Boot address is 0xffffff80000800a0
+[BOOT] Build ID: 2a19a7ae3d411be33f7e28b39cdce2bb3ffd090f
+[BOOT] ARM stack top at 0xffffff8000080000
+[BOOT] Bootstrap ends at 0xffffff800089c000
+[BOOT] Kernel args (0x0000000008200000)
+[BOOT] Disassembler set up
+[BOOT] VC4 framebuffer memory: 0x0000000036e00000-0x0000000037dfffff (16 MiB)
+[BOOT] Unicam framebuffer memory: 0x0000000036a00000-0x0000000036bfffff (2 MiB)
+[BOOT] System memory: 0x0000000000000000-0x00000000347fffff (840 MiB)
+[BOOT] Local memory pools:
+[BOOT]    SYS:        0xffffff800089c000 - 0xffffff8001ffffff (size: 23952 KiB)
+[BOOT]    JIT (m68k): 0xffffffe000000000 - 0xffffffe003ffffff (size: 65536 KiB)
+[BOOT] Moving kernel from 0x0000000000000000 to 0x0000000034800000
+[BOOT] Top of RAM (32bit): 34800000
+[BOOT] Kernel moved, MMU tables updated
+[BOOT] MMU tables at 0x0000000034c75000 and 0x0000000034c74000
+[BOOT] TLB invalidated
+[BOOT] Calling init function @ 0xffffff80001b7d00
+[BOOT] Calling init function @ 0xffffff80001b7e20
+[BOOT] Found Legacy INTC @ 0x00000000f3000000
+[BOOT] Setting IRQ routing to core 0
+[BOOT] Enabling PMU and Timer interrupts on core 0
+[BOOT] Enabling Timer interrupts on core 3
+[BOOT] Disabling mailbox interrupts
+[BOOT] Waking up CPU 1
+[BOOT] Started CPU1
+[BOOT] Boot address set to 0x0000000034880420, stack at 0xffffff8000a147c0
+[BOOT] Waking up CPU 2
+[BOOT] Started CPU2
+[BOOT] Boot address set to 0x0000000034880420, stack at 0xffffff8000a247d0
+[BOOT] Waking up CPU 3
+[BOOT] Started CPU3
+[BOOT] Boot address set to 0x0000000034880420, stack at 0xffffff8000a347e0
+[BOOT] VBAR set to 0xffffff80001b8000
+[BOOT] Timer frequency: 62500 kHz
+[BOOT] PMCR=41033005
+[BOOT] Platform post init
+[BOOT] ARM Clock at 700 MHz
+[BOOT] CORE Clock at 350 MHz
+[BOOT] VC4 memory: 0x000000003c000000-0x000000003fffffff
+[BOOT] Display size is 640x480
+[BOOT] Framebuffer @ 3c100000
+[BOOT] Logo start coordinate: 228x174, size: 183x132
+[BOOT] Loading ELF executable from 0xffffff80008c46a0-0xffffff8000a02d74 to 0x0000000034600000
+[BOOT] Adjusting memory blocks (Emu68 keeps up to 0x0000000002000000)
+[BOOT]   0x0000000000000000 - 0x00000000347fffff Raising past Emu68's own memory to 0x0000000002000000 - 0x00000000347fffff Trimming to 0x0000000002000000 - 0x00000000345fffff
+[CACHE] Cache setup. Cache sizeof=22016
+[CACHE] Way count: 8, Set count: 128
+[CACHE] ICache @ 0xffffff80008c46a0, DCache @ 0xffffff80008c9cb0
+[ICache] Initializing caches
+[ICache] Setting up LRU
+[ICache] Setting up ICache
+[ICache] ICache array at 0xffffff8000481fb8
+[BELLATRIX:RIGEL] enabled; address decode owned by Rigel
+[BELLATRIX] machine map, 8 regions:
+[BELLATRIX]   $00000000-$001fffff DIRECT   Chip RAM (host $00000000)
+[BELLATRIX]   $00200000-$00bfcfff UNMAPPED classic domain before CIA
+[BELLATRIX]   $00bfd000-$00bfefff EXTERNAL Rigel CIA aperture
+[BELLATRIX]   $00bff000-$00dbffff UNMAPPED classic domain between CIA and RTC
+[BELLATRIX]   $00dc0000-$00dcffff EXTERNAL Rigel RTC aperture
+[BELLATRIX]   $00dd0000-$00dfefff UNMAPPED classic domain between RTC and custom chips
+[BELLATRIX]   $00dff000-$00dfffff EXTERNAL Rigel custom-chip aperture
+[BELLATRIX]   $00e00000-$00ffffff UNMAPPED classic domain after custom chips
+[JIT]
+[JIT] M68K Context:
+[JIT]     D0 = 0x00000500    D1 = 0x00000280    D2 = 0x000001e0    D3 = 0x000735fa
+[JIT]     D4 = 0xb0071115    D5 = 0x00000000    D6 = 0x00000000    D7 = 0x00000000
+[JIT]     A0 = 0x3c100000    A1 = 0x00000000    A2 = 0x00000000    A3 = 0x00000000
+[JIT]     A4 = 0x00000000    A5 = 0x00000000    A6 = 0x347ea000    A7 = 0x00000000
+[JIT]     PC = 0x34600000    SR = T0|S.|IPM7|.....
+[JIT]     CACR=0x00000000    VBR= 0x00000000
+[JIT]     USP= 0x00000000    MSP= 0x00000000    ISP= 0x345feffc
+[JIT]     FP0 = 7fffffffffffffff (NaN)    FP1 = 7fffffffffffffff (NaN)
+[JIT]     FP2 = 7fffffffffffffff (NaN)    FP3 = 7fffffffffffffff (NaN)
+[JIT]     FP4 = 7fffffffffffffff (NaN)    FP5 = 7fffffffffffffff (NaN)
+[JIT]     FP6 = 7fffffffffffffff (NaN)    FP7 = 7fffffffffffffff (NaN)
+[JIT]     FPSR=0x00000000    FPIAR=0x00000000   FPCR=0x0000
+[JIT] Let it go...
+[BootUI] STARTING BELLATRIX...
+[AROS/Emu68] native m68k bootstrap
+[AROS/Emu68] heap 0x02000000-0x345fffff
+[BELLATRIX] bus R16 addr=00e80000 pc=346003f2 [classic domain after custom chips] (#1)
+[BootUI] STARTING EXEC...
+[AROS/Emu68] ExecBase ready
+[BootUI] INITIALIZING SYSTEM...
+[AROS/Emu68] InitCode SINGLETASK
+[AROS/Emu68] kernel init hooks begin
+[AROS/Emu68] kernel init hooks complete
+[InitResident] debug.library: MakeLibrary 1 ms, calling init @ 0x34638664
+[BootUI] STARTING KERNEL...
+[AROS/Emu68] kernel.resource ready
+[BootUI] LOADING SYSTEM...
+[AROS/Emu68] InitCode COLDSTART in user mode
+[AROS/Emu68] platform timer enabled
+[AROS/Emu68] supervisor stack swapped
+[InitResident] utility.library: MakeLibrary 1 ms, calling init @ 0x34632c8a
+[InitResident] aros.library: MakeLibrary 0 ms, calling init @ 0x346382a0
+[InitResident] oop.library: MakeLibrary 0 ms, calling init @ 0x34634292
+[InitResident] hiddclass.hidd: MakeLibrary 0 ms, calling init @ 0x34636b12
+[BTUART] ready: PL011=0xf2201000 clock=3000000 mbox=yes
+[WIFI:SDIO] init OK: controller 0xf2300000, base clock 50000000 Hz; probe deferred
+[WIFI:BWFM] resource init OK: attach deferred
+[InitResident] battclock.resource: MakeLibrary 0 ms, calling init @ 0x3463b848
+[InitResident] gfx.hidd: MakeLibrary 0 ms, calling init @ 0x3463ccb8
+[InitResident] graphics.library: MakeLibrary 1 ms, calling init @ 0x3465373e
+[InitResident] layers.library: MakeLibrary 0 ms, calling init @ 0x3466508e
+[InitResident] timer.device: MakeLibrary 0 ms, calling init @ 0x346320f0
+[InitResident] inputclass.hidd: MakeLibrary 0 ms, calling init @ 0x3466afe6
+[InitResident] keyboard.hidd: MakeLibrary 0 ms, calling init @ 0x3466bcde
+[InitResident] mouse.hidd: MakeLibrary 0 ms, calling init @ 0x3466c588
+[InitResident] keyboard.device: MakeLibrary 0 ms, calling init @ 0x3466d27c
+[InitResident] gameport.device: MakeLibrary 0 ms, calling init @ 0x3466ddb8
+[InitResident] keymap.library: MakeLibrary 0 ms, calling init @ 0x34669be8
+[InitResident] partition.library: MakeLibrary 0 ms, calling init @ 0x3469e98c
+[InitResident] input.device: MakeLibrary 0 ms, calling init @ 0x3466e9cc
+[InitResident] intuition.library: MakeLibrary 1 ms, calling init @ 0x3467696c
+[InitResident] fbgfx.hidd: MakeLibrary 0 ms, calling init @ 0x34651bd0
+[FBGfx] 640x480 16bpp linear FB @ 0x3c100000, pitch 1280, byte-swapped
+[InitResident] console.device: MakeLibrary 0 ms, calling init @ 0x3466fa28
+[InitResident] sdcard.device: MakeLibrary 1 ms, calling init @ 0x346aadd8
+[SDHost] DMA channel 8, bounce 02092720 (64 KB)
+[SDBus00] MMC0: [32MB Capacity]
+[DMA:probe] allocated channel 9
+[DMA:probe] released channel 9
+[DOSBoot:bootscan] CheckPartitions('MMC0')
+[DOSBoot:bootscan] CheckPartitions: handler seglist = 0, handler = 
+[DOSBoot:bootscan] CheckPartitions: checking sdcard.device:0
+[DOSBoot:bootscan] AddPartitionVolume()
+[DOSBoot:bootscan] AddPartitionVolume: MBR/EBR partition
+[DOSBoot:bootscan] AddPartitionVolume: Partition name: SDCARD0P0
+[DOSBoot:bootscan] AddPartitionVolume: AddBootNode(SDCARD0P0, 0, 0x46415402, NULL)
+[SDBus00] controller interrupt is being delivered
+[LDDemon] OpenLibrary("gadtools.library", 0) opened but returned NULL; caller=34628da2 task=CON
+[LDDemon] OpenLibrary("workbench.library", 0) opened but returned NULL; caller=34628da2 task=CON
+[BootUI] [00:08.760] display takeover
+[JIT:SYS] open bus read: guest 0x00000000ffffffd0 size 0 value 0x0000000000000000 m68kPC ffffffd0 A7 0420d83c ret 346bd21a (#1)
+[JIT:SYS] open bus read: guest 0x00000000ffffffd0 size 0 value 0x0000000000000000 m68kPC ffffffd0 A7 0420d83c ret 346bd21a (#2)
+[JIT:SYS] open bus read: guest 0x00000000ffffffd2 size 0 value 0x0000000000000000 m68kPC ffffffd0 A7 0420d83c ret 346bd21a (#3)
+[JIT:SYS] open bus read: guest 0x00000000ffffffd0 size 0 value 0x0000000000000000 m68kPC ffffffd0 A7 0420d83c ret 346bd21a (#4)
+[JIT:SYS] open bus read: guest 0x00000000ffffffd4 size 0 value 0x0000000000000000 m68kPC ffffffd0 A7 0420d83c ret 346bd21a (#5)
+[JIT:SYS] open bus read: guest 0x00000000ffffffd0 size 0 value 0x0000000000000000 m68kPC ffffffd0 A7 0420d83c ret 346bd21a (#6)
+[AROS/Emu68] CPU exception vector 0x0000002c at PC 0xffffffd0
+  SR 0x00000000
+  D0 0x00000007
+  D1 0x00000008
+  D2 0x0420d888
+  D3 0x346bd34c
+  D4 0x020012e8
+  D5 0x00000000
+  D6 0x346be5cc
+  D7 0x00000000
+  A0 0x0420d888
+  A1 0x0420d840
+  A2 0x0420d840
+  A3 0x0420e188
+  A4 0x3462ddc8
+  A5 0x0420d9b4
+  A6 0x00000000
+ USP 0x0420d83c
+ A6 as a library base: 00000000  (not a library base)
+    as bytes: '....'
+  SSP 0x020203d8
+    +0x00000000 0x00103462
+    +0x00000004 0x4ddc0020
+    +0x00000008 0x0201e3d8
+    +0x0000000c 0x000000e4
+    +0x00000010 0x020a8408
+    +0x00000014 0x02020b28
+    +0x00000018 0x0d05020a
+    +0x0000001c 0x75c80804
+    +0x00000020 0x00ff0000
+    +0x00000024 0xffff0000
+    +0x00000028 0x80000000
+    +0x0000002c 0x00000000
+    +0x00000030 0x00000202
+    +0x00000034 0x053c0000
+    +0x00000038 0x00000000
+    +0x0000003c 0x00000000
+    +0x00000040 0x00003462
+    +0x00000044 0xc97c0420
+    +0x00000048 0x3800041f
+    +0x0000004c 0x991c0420
+    +0x00000050 0x391c0000
+    +0x00000054 0x00000000
+    +0x00000058 0x0000020a
+    +0x0000005c 0x75e80000
+  USP 0x0420d83c
+    +0x00000000 0x346bd21a  <- kernel
+    +0x00000004 0x80080043
+    +0x00000008 0x00000001
+    +0x0000000c 0x00000000
+    +0x00000010 0x00000000
+    +0x00000014 0x80000078
+    +0x00000018 0x00000000
+    +0x0000001c 0x8000007a
+    +0x00000020 0x00000001
+    +0x00000024 0x00000000
+    +0x00000028 0x00000000
+    +0x0000002c 0x0000ffff
+    +0x00000030 0x346bf106  <- kernel
+    +0x00000034 0x0420e188
+    +0x00000038 0x346be584  <- kernel
+    +0x0000003c 0x0420e188
+    +0x00000040 0x020012e8
+    +0x00000044 0x020a9af4
+    +0x00000048 0x00000003
+    +0x0000004c 0x0100346c
+    +0x00000050 0x0b1e0000
+    +0x00000054 0x00000000
+    +0x00000058 0x00000000
+    +0x0000005c 0x00000000

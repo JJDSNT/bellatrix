@@ -1,0 +1,79 @@
+From 2721aa455da5fa9ffd9b4dd3b88f7c56d68dba56 Mon Sep 17 00:00:00 2001
+From: Jaime Dias <jaimejosediasnt@gmail.com>
+Date: Fri, 14 Aug 2026 07:20:47 -0300
+Subject: [PATCH 19/19] debug(kernel): validate physical TLSF block chain
+
+---
+ rom/kernel/tlsf.c | 42 ++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 42 insertions(+)
+
+diff --git a/rom/kernel/tlsf.c b/rom/kernel/tlsf.c
+index f985c6a60e..c2b6dbf23e 100644
+--- a/rom/kernel/tlsf.c
++++ b/rom/kernel/tlsf.c
+@@ -322,6 +322,7 @@ static BOOL tlsf_block_in_area(tlsf_t *tlsf, const bhdr_t *block)
+ {
+     tlsf_area_t *area;
+ 
++    visited = 0;
+     for (area = tlsf->memory_area; area; area = area->next)
+     {
+         bhdr_t *first = MEM_TO_BHDR(area);
+@@ -503,6 +504,7 @@ static inline __attribute__((always_inline)) void INSERT_FREE_BLOCK(
+ static void tlsf_validate_all(struct MemHeaderExt *mhe, tlsf_t *tlsf,
+                               CONST_STRPTR where)
+ {
++    tlsf_area_t *area;
+     unsigned long limit = tlsf->total_size / SIZE_ALIGN + 1;
+     unsigned long visited = 0;
+     int fl;
+@@ -532,6 +534,46 @@ static void tlsf_validate_all(struct MemHeaderExt *mhe, tlsf_t *tlsf,
+             !!(tlsf->flbitmap & (1UL << fl)))
+             tlsf_fail_corruption(mhe, tlsf, where, NULL, fl, -1);
+     }
++
++    for (area = tlsf->memory_area; area; area = area->next)
++    {
++        bhdr_t *block = MEM_TO_BHDR(area);
++
++        block = GET_NEXT_BHDR(block, GET_SIZE(block));
++        while (block < area->end)
++        {
++            IPTR size = GET_SIZE(block);
++            bhdr_t *next;
++            int block_fl = -1;
++            int block_sl = -1;
++
++            if (++visited > limit || size < SIZE_ALIGN ||
++                (size & (SIZE_ALIGN - 1)))
++                tlsf_fail_corruption(mhe, tlsf, where, block, -1, -1);
++
++            next = GET_NEXT_BHDR(block, size);
++            if (next <= block || next > area->end)
++                tlsf_fail_corruption(mhe, tlsf, where, block, -1, -1);
++
++            if (FREE_BLOCK(block))
++            {
++                MAPPING_INSERT(size, &block_fl, &block_sl);
++                if (!tlsf_validate_remove(tlsf, block, block_fl, block_sl))
++                    tlsf_fail_corruption(mhe, tlsf, where, block,
++                                         block_fl, block_sl);
++
++                if (!FREE_PREV_BLOCK(next) || next->header.prev != block)
++                    tlsf_fail_corruption(mhe, tlsf, where, next,
++                                         block_fl, block_sl);
++            }
++            else if (FREE_PREV_BLOCK(next))
++            {
++                tlsf_fail_corruption(mhe, tlsf, where, next, -1, -1);
++            }
++
++            block = next;
++        }
++    }
+ }
+ 
+ #endif /* USE_MACROS */
+-- 
+2.43.0
+

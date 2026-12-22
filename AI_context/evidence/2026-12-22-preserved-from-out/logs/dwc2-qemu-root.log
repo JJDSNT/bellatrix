@@ -1,0 +1,195 @@
+[2J[BOOT] Booting Emu68 runtime/AArch64 BigEndian
+[BOOT] Machine: Raspberry Pi 3 Model B
+[BOOT] Boot address is 0xffffff80000800a0
+[BOOT] Build ID: d9c0d1187df11dbb28da84722bac34c7f1e4adaa
+[BOOT] ARM stack top at 0xffffff8000080000
+[BOOT] Bootstrap ends at 0xffffff800088a000
+[BOOT] Kernel args (0x0000000008200000)
+[BOOT] Disassembler set up
+[BOOT] VC4 framebuffer memory: 0x0000000036e00000-0x0000000037dfffff (16 MiB)
+[BOOT] Unicam framebuffer memory: 0x0000000036a00000-0x0000000036bfffff (2 MiB)
+[BOOT] System memory: 0x0000000000000000-0x00000000347fffff (840 MiB)
+[BOOT] Local memory pools:
+[BOOT]    SYS:        0xffffff800088a000 - 0xffffff8001ffffff (size: 24024 KiB)
+[BOOT]    JIT (m68k): 0xffffffe000000000 - 0xffffffe003ffffff (size: 65536 KiB)
+[BOOT] Moving kernel from 0x0000000000000000 to 0x0000000034800000
+[BOOT] Top of RAM (32bit): 34800000
+[BOOT] Kernel moved, MMU tables updated
+[BOOT] MMU tables at 0x0000000034c63000 and 0x0000000034c62000
+[BOOT] TLB invalidated
+[BOOT] Calling init function @ 0xffffff80001a52a0
+[BOOT] Calling init function @ 0xffffff80001a53c0
+[BOOT] Found Legacy INTC @ 0x00000000f3000000
+[BOOT] Setting IRQ routing to core 0
+[BOOT] Enabling PMU and Timer interrupts on core 0
+[BOOT] Enabling Timer interrupts on core 3
+[BOOT] Disabling mailbox interrupts
+[BOOT] Waking up CPU 1
+[BOOT] Started CPU1
+[BOOT] Boot address set to 0x0000000034880420, stack at 0xffffff8000a027c0
+[BOOT] Waking up CPU 2
+[BOOT] Started CPU2
+[BOOT] Boot address set to 0x0000000034880420, stack at 0xffffff8000a127d0
+[BOOT] Waking up CPU 3
+[BOOT] Started CPU3
+[BOOT] Boot address set to 0x0000000034880420, stack at 0xffffff8000a227e0
+[BOOT] VBAR set to 0xffffff80001a5800
+[BOOT] Timer frequency: 62500 kHz
+[BOOT] PMCR=41033005
+[BOOT] Platform post init
+[BOOT] ARM Clock at 700 MHz
+[BOOT] CORE Clock at 350 MHz
+[BOOT] VC4 memory: 0x000000003c000000-0x000000003fffffff
+[BOOT] Display size is 640x480
+[BOOT] Framebuffer @ 3c100000
+[BOOT] Logo start coordinate: 228x174, size: 183x132
+[BOOT] Loading ELF executable from 0xffffff80008b26a0-0xffffff80009edefc to 0x0000000034600000
+[BOOT] Adjusting memory blocks (Emu68 keeps up to 0x0000000002000000)
+[BOOT]   0x0000000000000000 - 0x00000000347fffff Raising past Emu68's own memory to 0x0000000002000000 - 0x00000000347fffff Trimming to 0x0000000002000000 - 0x00000000345fffff
+[CACHE] Cache setup. Cache sizeof=22016
+[CACHE] Way count: 8, Set count: 128
+[CACHE] ICache @ 0xffffff80008b26a0, DCache @ 0xffffff80008b7cb0
+[ICache] Initializing caches
+[ICache] Setting up LRU
+[ICache] Setting up ICache
+[ICache] ICache array at 0xffffff800046ff98
+[BELLATRIX] machine map, 2 regions:
+[BELLATRIX]   $00000000-$00000fff DIRECT   vectors + AbsExecBase (host $00000000)
+[BELLATRIX]   $00001000-$00ffffff UNMAPPED classic domain, unclassified
+[JIT]
+[JIT] M68K Context:
+[JIT]     D0 = 0x00000500    D1 = 0x00000280    D2 = 0x000001e0    D3 = 0x00000000
+[JIT]     D4 = 0x00000000    D5 = 0x00000000    D6 = 0x00000000    D7 = 0x00000000
+[JIT]     A0 = 0x3c100000    A1 = 0x00000000    A2 = 0x00000000    A3 = 0x00000000
+[JIT]     A4 = 0x00000000    A5 = 0x00000000    A6 = 0x347ea000    A7 = 0x00000000
+[JIT]     PC = 0x34600000    SR = T0|S.|IPM7|.....
+[JIT]     CACR=0x00000000    VBR= 0x00000000
+[JIT]     USP= 0x00000000    MSP= 0x00000000    ISP= 0x345feffc
+[JIT]     FP0 = 7fffffffffffffff (NaN)    FP1 = 7fffffffffffffff (NaN)
+[JIT]     FP2 = 7fffffffffffffff (NaN)    FP3 = 7fffffffffffffff (NaN)
+[JIT]     FP4 = 7fffffffffffffff (NaN)    FP5 = 7fffffffffffffff (NaN)
+[JIT]     FP6 = 7fffffffffffffff (NaN)    FP7 = 7fffffffffffffff (NaN)
+[JIT]     FPSR=0x00000000    FPIAR=0x00000000   FPCR=0x0000
+[JIT] Let it go...
+[AROS/Emu68] BootUI: STARTING BELLATRIX...
+[AROS/Emu68] native m68k bootstrap
+[AROS/Emu68] heap 0x02000000-0x345fffff
+[BELLATRIX] bus R16 addr=00e80000 pc=34600340 [classic domain, unclassified] (#1)
+[AROS/Emu68] BootUI: STARTING EXEC...
+[AROS/Emu68] ExecBase ready
+[AROS/Emu68] BootUI: INITIALIZING SYSTEM...
+[AROS/Emu68] InitCode SINGLETASK
+[AROS/Emu68] kernel init hooks begin
+[AROS/Emu68] kernel init hooks complete
+[AROS/Emu68] BootUI: STARTING KERNEL...
+[AROS/Emu68] kernel.resource ready
+[AROS/Emu68] BootUI: LOADING SYSTEM...
+[AROS/Emu68] InitCode COLDSTART in user mode
+[AROS/Emu68] platform timer enabled
+[AROS/Emu68] supervisor stack swapped
+[BTUART] ready: PL011=0xf2201000 clock=3000000 mbox=yes
+[AROS/Emu68] BootUI [00:01.103] retargeted to RGB32 framebuffer
+[VC4HVS] no HVS found (ID=0x00000000) - QEMU or unmapped, skipping
+[SDBus00] MMC0: [256MB Capacity]
+[DMA:probe] allocated channel 9
+[DMA:probe] released channel 9
+[SDBus00] controller interrupt is being delivered
+[AROS/Emu68] BootUI: STARTING DOS...
+FMOVEM
+FMOVE to REG
+FMOVE to MEM
+[Kernel:TLSF] free-list corruption at REMOVE_HEADER: mhe=02000000 requirements=0x00000000 tlsf=02000058 bucket=19/0 block=00000000 size=0 flags=0x0 head=00000000 prev=00000000 next=00000000 task=0227eda0
+[Kernel:TLSF] Backtrace (7 frames):
+[Kernel]  346208fe
+[Kernel]  3462b8a2
+[Kernel]  34626c58
+[Kernel]  346cb206
+[Kernel]  346cb2de
+[Kernel]  346cb532
+[Kernel]  34624de0
+
+################################################################################
+#                               Software Failure!                              #
+#                            Task : 0x0227EDA0 - CLI                           #
+#                     Error: 0x80000027 - Unknown CPU error                    #
+################################################################################
+PC   : 0x3462000C
+CPU context:
+D0: 00000013 FFFFFFFF 00000000 00000000
+D4: 00000000 00000000 00000000 00000013
+A0: 3461E5E8 0000000A 02000058 00000000
+A4: 02000000 022B79F4 0200200C 022B798C
+SR:     0004
+PC: 3462000C
+Stack trace:
+0x00000000 Address not found
+################################################################################
+[AROS/Emu68] BootUI [00:16.503] retargeted to RGB32 framebuffer
+[VC4HVS] no HVS found (ID=0x00000000) - QEMU or unmapped, skipping
+[AROS/Emu68] BootUI: STARTING SERVICES...
+[DWC2/Emu68] OT2 core OT2.94a at f2980000
+[DWC2/Emu68] private host-controller driver initialized
+[DWC2/Emu68] unit 0 opened
+[DWC2/Emu68] queue command 9
+[DWC2/Emu68] unit task ready
+[DWC2/Emu68] starting host controller
+[DWC2/Emu68] AHB idle, resetting core
+[DWC2/Emu68] core reset complete
+[DWC2/Emu68] reset settle complete
+[DWC2/Emu68] host-mode settle complete
+[DWC2/Emu68] FIFOs configured and flushed
+[DWC2/Emu68] 8 channels quiesced
+[DWC2/Emu68] root port powered, HPRT=00021003
+[DWC2/Emu68] registering IRQ 9
+[DWC2/Emu68] IRQ registered
+[DWC2/Emu68] host initialized with 8 channels, SOF masked
+[DWC2/Emu68] queue command 10
+[DWC2/Emu68] queue command 12
+[DWC2/Emu68] queue command 12
+[DWC2/Emu68] queue command 12
+[DWC2/Emu68] queue command 12
+[DWC2/Emu68] queue command 12
+[DWC2/Emu68] queue command 12
+[DWC2/Emu68] queue command 12
+[DWC2/Emu68] queue command 12
+[DWC2/Emu68] queue command 12
+[DWC2/Emu68] queue command 12
+[DWC2/Emu68] queue command 12
+[DWC2/Emu68] queue command 12
+[DWC2/Emu68] queue command 12
+[DWC2/Emu68] queue command 12
+[DWC2/Emu68] queue command 12
+[DWC2/Emu68] queue command 12
+[DWC2/Emu68] queue command 12
+[DWC2/Emu68] queue command 12
+[DWC2/Emu68] queue command 12
+[DWC2/Emu68] queue command 12
+[DWC2/Emu68] queue command 12
+[DWC2/Emu68] queue command 12
+[DWC2/Emu68] queue command 12
+[DWC2/Emu68] queue command 12
+[DWC2/Emu68] queue command 12
+[DWC2/Emu68] queue command 12
+[DWC2/Emu68] queue command 12
+[DWC2/Emu68] queue command 12
+[DWC2/Emu68] queue command 12
+[DWC2/Emu68] queue command 12
+[DWC2/Emu68] queue command 12
+[DWC2/Emu68] queue command 12
+[DWC2/Emu68] queue command 12
+[DWC2/Emu68] queue command 12
+[DWC2/Emu68] queue command 12
+[DWC2/Emu68] queue command 12
+[DWC2/Emu68] queue command 12
+[DWC2/Emu68] queue command 12
+[DWC2/Emu68] queue command 12
+[DWC2/Emu68] queue command 14
+FMUL
+FBcc
+FCMP
+FADD
+FMOVE from SPECIAL
+FMOVE to SPECIAL
+FDIV
+[AROS/Emu68] BootUI: STARTING WANDERER...
+[AROS/Emu68] BootUI [00:45.223] display takeover: direct scanout

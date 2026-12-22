@@ -1,0 +1,15 @@
+starting AddBTHardware
+Adding hardware DEVS:Bluetooth/bthciuart.device, unit 0...failed!
+--- BTErrorLog ---
+0:00 am|  0-bluetooth.library: Welcome to $VER: bluetooth.library 45.4 (25.8.2026) Copyright 2026 The AROS Dev Team (20260818)!
+0:00 am|  0-bluetooth.library: Event broadcaster started.
+0:00 am|  0-bluetooth.library: Say hello to bthid.class V45.5 (HID keyboards, mice, joypads and other human interface devices).
+0:01 am|  0-bluetooth.library: firmware loader 'Broadcom (patchram)' registered.
+0:01 am|  0-bluetooth.library: firmware loader 'Realtek (RTBTCore v2)' registered.
+0:01 am|  0-bluetooth.library: firmware loader 'Realtek (legacy)' registered.
+0:01 am|  0-bluetooth.library: Loaded config from 'ENV:Sys/bluetooth.prefs' (192 bytes).
+0:01 am| 20-bluetooth.library: DEVS:Bluetooth/bthciuart.device/0: init step 0 -> timeout (0xFF).
+0:01 am| 20-bluetooth.library: DEVS:Bluetooth/bthciuart.device/0: initialisation failed at step 0 (timeout).
+0:01 am|  5-bluetooth.library: There are still 4 IORequests pending, before unit can go down. Driver buggy?
+0:01 am|  5-bluetooth.library: Okay, I've waited long enough, sod these 4 IORequests.
+finished AddBTHardware

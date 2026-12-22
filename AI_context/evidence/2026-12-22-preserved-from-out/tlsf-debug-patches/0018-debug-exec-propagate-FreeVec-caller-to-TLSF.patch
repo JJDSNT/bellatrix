@@ -1,0 +1,107 @@
+From 0ee6d699ccce84f93f69dcd218905d10242d6277 Mon Sep 17 00:00:00 2001
+From: Jaime Dias <jaimejosediasnt@gmail.com>
+Date: Fri, 14 Aug 2026 07:07:13 -0300
+Subject: [PATCH 18/19] debug(exec): propagate FreeVec caller to TLSF
+
+---
+ rom/exec/freevec.c      |  7 +++++++
+ rom/exec/memory_nommu.c |  2 ++
+ rom/kernel/tlsf.c       | 14 ++++++++++----
+ 3 files changed, 19 insertions(+), 4 deletions(-)
+
+diff --git a/rom/exec/freevec.c b/rom/exec/freevec.c
+index 8ccfd2b25b..91a942f012 100644
+--- a/rom/exec/freevec.c
++++ b/rom/exec/freevec.c
+@@ -8,6 +8,9 @@
+ #include "memory.h"
+ #include <proto/exec.h>
+ 
++extern APTR tlsf_diagnostic_freevec_caller;
++extern APTR tlsf_diagnostic_freevec_pointer;
++
+ /*****************************************************************************
+ 
+     NAME */
+@@ -48,8 +51,12 @@
+     if(!memoryBlock)
+         return;
+ 
++    tlsf_diagnostic_freevec_caller = __builtin_return_address(0);
++    tlsf_diagnostic_freevec_pointer = memoryBlock;
+     memoryBlock -= AROS_ALIGN(sizeof(IPTR));
+     FreeMem(memoryBlock, *((IPTR *)memoryBlock));
++    tlsf_diagnostic_freevec_caller = NULL;
++    tlsf_diagnostic_freevec_pointer = NULL;
+ 
+     AROS_LIBFUNC_EXIT
+ } /* FreeVec */
+diff --git a/rom/exec/memory_nommu.c b/rom/exec/memory_nommu.c
+index 3721bb6b1d..6eda7126da 100644
+--- a/rom/exec/memory_nommu.c
++++ b/rom/exec/memory_nommu.c
+@@ -20,6 +20,8 @@
+ APTR tlsf_diagnostic_freemem_caller;
+ CONST_STRPTR tlsf_diagnostic_freemem_function;
+ IPTR tlsf_diagnostic_freemem_size;
++APTR tlsf_diagnostic_freevec_caller;
++APTR tlsf_diagnostic_freevec_pointer;
+ 
+ APTR nommu_AllocMem(IPTR byteSize, ULONG flags, struct TraceLocation *loc, struct ExecBase *SysBase)
+ {
+diff --git a/rom/kernel/tlsf.c b/rom/kernel/tlsf.c
+index 1ed120e1c0..f985c6a60e 100644
+--- a/rom/kernel/tlsf.c
++++ b/rom/kernel/tlsf.c
+@@ -23,6 +23,8 @@
+ extern APTR tlsf_diagnostic_freemem_caller;
+ extern CONST_STRPTR tlsf_diagnostic_freemem_function;
+ extern IPTR tlsf_diagnostic_freemem_size;
++extern APTR tlsf_diagnostic_freevec_caller;
++extern APTR tlsf_diagnostic_freevec_pointer;
+ /*
+  * Minimal alignment as required by AROS. In contrary to the default
+  * TLSF implementation, we do not allow smaller blocks here.
+@@ -995,7 +997,7 @@ void tlsf_freevec(struct MemHeaderExt * mhe, APTR ptr)
+         {
+             struct Task *task = SysBase->ThisTask;
+ 
+-            bug("[Kernel:TLSF] corrupt allocated header before free: ptr=%p fb=%p raw_length=%08lx size=%lu flags=%lx prev=%p prev_raw_length=%08lx bucket=%ld/%ld tlsf_caller=%p freemem_caller=%p freemem_function='%s' freemem_size=%lu task=%p '%s' idnest=%ld tdnest=%ld\n",
++            bug("[Kernel:TLSF] corrupt allocated header before free: ptr=%p fb=%p raw_length=%08lx size=%lu flags=%lx prev=%p prev_raw_length=%08lx bucket=%ld/%ld tlsf_caller=%p freemem_caller=%p freemem_function='%s' freemem_size=%lu freevec_pointer=%p freevec_caller=%p task=%p '%s' idnest=%ld tdnest=%ld\n",
+                 ptr, fb, (ULONG)fb->header.length, GET_SIZE(fb),
+                 GET_FLAGS(fb), prev,
+                 tlsf_block_in_area(tlsf, prev)
+@@ -1005,7 +1007,9 @@ void tlsf_freevec(struct MemHeaderExt * mhe, APTR ptr)
+                 tlsf_diagnostic_freemem_caller,
+                 tlsf_diagnostic_freemem_function
+                     ? tlsf_diagnostic_freemem_function : "<none>",
+-                tlsf_diagnostic_freemem_size, task,
++                tlsf_diagnostic_freemem_size,
++                tlsf_diagnostic_freevec_pointer,
++                tlsf_diagnostic_freevec_caller, task,
+                 task && task->tc_Node.ln_Name
+                     ? task->tc_Node.ln_Name : "<unnamed>",
+                 (LONG)SysBase->IDNestCnt, (LONG)SysBase->TDNestCnt);
+@@ -1046,7 +1050,7 @@ void tlsf_freevec(struct MemHeaderExt * mhe, APTR ptr)
+         {
+             struct Task *task = SysBase->ThisTask;
+ 
+-            bug("[Kernel:TLSF] corrupt next header before free: ptr=%p fb=%p raw_length=%08lx size=%lu flags=%lx next=%p next_raw_length=%08lx next_prev=%p bucket=%ld/%ld tlsf_caller=%p freemem_caller=%p freemem_function='%s' freemem_size=%lu task=%p '%s' idnest=%ld tdnest=%ld\n",
++            bug("[Kernel:TLSF] corrupt next header before free: ptr=%p fb=%p raw_length=%08lx size=%lu flags=%lx next=%p next_raw_length=%08lx next_prev=%p bucket=%ld/%ld tlsf_caller=%p freemem_caller=%p freemem_function='%s' freemem_size=%lu freevec_pointer=%p freevec_caller=%p task=%p '%s' idnest=%ld tdnest=%ld\n",
+                 ptr, fb, (ULONG)fb->header.length, fb_size, GET_FLAGS(fb),
+                 physical_next,
+                 fb_area && physical_next <= fb_area->end
+@@ -1058,7 +1062,9 @@ void tlsf_freevec(struct MemHeaderExt * mhe, APTR ptr)
+                 tlsf_diagnostic_freemem_caller,
+                 tlsf_diagnostic_freemem_function
+                     ? tlsf_diagnostic_freemem_function : "<none>",
+-                tlsf_diagnostic_freemem_size, task,
++                tlsf_diagnostic_freemem_size,
++                tlsf_diagnostic_freevec_pointer,
++                tlsf_diagnostic_freevec_caller, task,
+                 task && task->tc_Node.ln_Name
+                     ? task->tc_Node.ln_Name : "<unnamed>",
+                 (LONG)SysBase->IDNestCnt, (LONG)SysBase->TDNestCnt);
+-- 
+2.43.0
+

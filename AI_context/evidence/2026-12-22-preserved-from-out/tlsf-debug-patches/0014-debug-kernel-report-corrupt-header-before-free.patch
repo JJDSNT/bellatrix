@@ -1,0 +1,54 @@
+From bd5f2f25931b18d3c4558ebb87d6131eec840f46 Mon Sep 17 00:00:00 2001
+From: Jaime Dias <jaimejosediasnt@gmail.com>
+Date: Fri, 14 Aug 2026 05:57:27 -0300
+Subject: [PATCH 14/19] debug(kernel): report corrupt header before free
+
+---
+ rom/kernel/tlsf.c | 31 +++++++++++++++++++++++++++++++
+ 1 file changed, 31 insertions(+)
+
+diff --git a/rom/kernel/tlsf.c b/rom/kernel/tlsf.c
+index c623db713b..71d835330f 100644
+--- a/rom/kernel/tlsf.c
++++ b/rom/kernel/tlsf.c
+@@ -974,6 +974,37 @@ void tlsf_freevec(struct MemHeaderExt * mhe, APTR ptr)
+     if (unlikely(FREE_BLOCK(fb)))
+         tlsf_fail_corruption(mhe, tlsf, "double free", fb, -1, -1);
+ 
++    if (unlikely(FREE_PREV_BLOCK(fb)))
++    {
++        bhdr_t *prev = fb->header.prev;
++        int prev_fl = -1;
++        int prev_sl = -1;
++        BOOL valid = tlsf_block_in_area(tlsf, prev) && FREE_BLOCK(prev);
++
++        if (valid)
++        {
++            MAPPING_INSERT(GET_SIZE(prev), &prev_fl, &prev_sl);
++            valid = tlsf_validate_remove(tlsf, prev, prev_fl, prev_sl);
++        }
++
++        if (!valid)
++        {
++            struct Task *task = SysBase->ThisTask;
++
++            bug("[Kernel:TLSF] corrupt allocated header before free: ptr=%p fb=%p raw_length=%08lx size=%lu flags=%lx prev=%p prev_raw_length=%08lx bucket=%ld/%ld caller=%p task=%p '%s' idnest=%ld tdnest=%ld\n",
++                ptr, fb, (ULONG)fb->header.length, GET_SIZE(fb),
++                GET_FLAGS(fb), prev,
++                tlsf_block_in_area(tlsf, prev)
++                    ? (ULONG)prev->header.length : 0,
++                (LONG)prev_fl, (LONG)prev_sl,
++                __builtin_return_address(0), task,
++                task && task->tc_Node.ln_Name
++                    ? task->tc_Node.ln_Name : "<unnamed>",
++                (LONG)SysBase->IDNestCnt, (LONG)SysBase->TDNestCnt);
++            __builtin_trap();
++        }
++    }
++
+     /* Mark block as free */
+     SET_FREE_BLOCK(fb);
+ 
+-- 
+2.43.0
+

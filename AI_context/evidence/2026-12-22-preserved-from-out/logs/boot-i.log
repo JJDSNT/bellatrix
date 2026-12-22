@@ -1,0 +1,646 @@
+[BootUI] STARTING BELLATRIX...
+[VEC-W32] addr=000400 value=45303031 pc=30600140 sr=2709
+[AROS/Emu68] native m68k bootstrap
+[AROS/Emu68] heap 0x02000000-0x305fffff
+[BELLATRIX] bus R16 addr=00e80000 pc=306003f2 [classic domain after custom chips] (#1)
+[VEC-W32] addr=[BELLATRIX:RIGEL:ABSEXEC] $1f0000b9 -> $020012f0 with the m68k at pc=30627b28 sr=2700 (vecpage ON)
+000004 value=020012f0 pc=30625a7e sr=2700  <- AbsExecBase
+[BootUI] STARTING EXEC...
+[VEC-W32] addr=000400 value=45303032 pc=30600140 sr=2709
+[AROS/Emu68] ExecBase ready
+[BootUI] INITIALIZING SYSTEM...
+[VEC-W32] addr=000400 value=45303033 pc=30600140 sr=2709
+[AROS/Emu68] InitCode SINGLETASK
+[AROS/Emu68] kernel init hooks begin
+[AROS/Emu68] kernel init hooks complete
+[InitResident] debug.library: MakeLibrary 0 ms, calling init @ 0x30638a44
+[BootUI] STARTING KERNEL...
+[VEC-W32] addr=000400 value=45303034 pc=30600140 sr=2709
+[AROS/Emu68] kernel.resource ready
+[VEC-W32] addr=000008 value=3061f168 pc=3061f1f2 sr=2704
+[VEC-W32] addr=00000c value=3061f168 pc=3061f1f2 sr=2704
+[VEC-W32] addr=000010 value=3061f168 pc=3061f1f2 sr=2704
+[VEC-W32] addr=000014 value=3061f168 pc=3061f1f2 sr=2704
+[BootUI] LOADING SYSTEM...
+[AROS/Emu68] InitCode COLDSTART in user mode
+[BELLATRIX:RIGEL:PERF] 4000194 CCK in 1090 ms over 18899 calls -> 272 ns/CCK, 3667888 CCK/s (103% of realtime), 211 CCK/call
+[AROS/Emu68] platform timer enabled
+[AROS/Emu68] supervisor stack swapped
+[InitResident] utility.library: MakeLibrary 0 ms, calling init @ 0x3063306a
+[InitResident] aros.library: MakeLibrary 0 ms, calling init @ 0x30638680
+[InitResident] oop.library: MakeLibrary 0 ms, calling init @ 0x30634672
+[InitResident] hiddclass.hidd: MakeLibrary 0 ms, calling init @ 0x30636ef2
+[BTUART] ready: PL011=0xf2201000 clock=48000000 mbox=yes
+[WIFI:SDIO] init OK: controller 0xf2300000, base clock 200000000 Hz; probe deferred
+[WIFI:BWFM] resource init OK: attach deferred
+[InitResident] battclock.resource: MakeLibrary 0 ms, calling init @ 0x3063bc28
+[InitResident] gfx.hidd: MakeLibrary 0 ms, calling init @ 0x3063d098
+[InitResident] graphics.library: MakeLibrary 0 ms, calling init @ 0x30653b1e
+[InitResident] layers.library: MakeLibrary 0 ms, calling init @ 0x3066546e
+[InitResident] timer.device: MakeLibrary 0 ms, calling init @ 0x306324d0
+[InitResident] inputclass.hidd: MakeLibrary 0 ms, calling init @ 0x3066b3c6
+[InitResident] keyboard.hidd: MakeLibrary 0 ms, calling init @ 0x3066c0be
+[InitResident] mouse.hidd: MakeLibrary 0 ms, calling init @ 0x3066c968
+[InitResident] keyboard.device: MakeLibrary 0 ms, calling init @ 0x3066d65c
+[InitResident] gameport.device: MakeLibrary 0 ms, calling init @ 0x3066e198
+[InitResident] keymap.library: MakeLibrary 0 ms, calling init @ 0x30669fc8
+[InitResident] partition.library: MakeLibrary 0 ms, calling init @ 0x3069edec
+[InitResident] input.device: MakeLibrary 0 ms, calling init @ 0x3066edac
+[InitResident] intuition.library: MakeLibrary 0 ms, calling init @ 0x30676d4c
+[InitResident] fbgfx.hidd: MakeLibrary 0 ms, calling init @ 0x30651fb0
+[FBGfx] 1920x1080 16bpp linear FB @ 0x3e7fe000, pitch 3840, byte-swapped
+[InitResident] console.device: MakeLibrary 0 ms, calling init @ 0x3066fe08
+[InitResident] sdcard.device: MakeLibrary 0 ms, calling init @ 0x306ad480
+[SDHost] DMA channel 8, bounce 02092ce0 (64 KB)
+[SDBus00] MMC0: [29818MB Capacity]
+[DMA:probe] allocated channel 9
+[DMA:probe] released channel 9
+[DOSBoot:bootscan] CheckPartitions('MMC0')
+[DOSBoot:bootscan] CheckPartitions: handler seglist = 0, handler =
+[DOSBoot:bootscan] CheckPartitions: checking sdcard.device:0
+[DOSBoot:bootscan] AddPartitionVolume()
+[DOSBoot:bootscan] AddPartitionVolume: MBR/EBR partition
+[DOSBoot:bootscan] AddPartitionVolume: Partition name: SDCARD0P0
+[DOSBoot:bootscan] AddPartitionVolume: AddBootNode(SDCARD0P0, 0, 0x46415402, NULL)
+[DOSBoot:bootmenu] classic buttons: CIAA.PRA=fc POTINP=ff00 left=0 right=0
+[SDBus00] controller interrupt is being delivered
+[ELF Loader] exec section 1 at 0x04216ddc, 66 KB
+[InitResident] icon.library: MakeLibrary 0 ms, calling init @ 0x04216e7c
+[InitResident] vcgfx.hidd: MakeLibrary 0 ms, calling init @ 0x04246b60
+[ELF Loader] exec section 1 at 0x042601ac, 195 KB
+[InitResident] stdc.library: MakeLibrary 0 ms, calling init @ 0x042601e2
+[InitResident] locale.library: MakeLibrary 0 ms, calling init @ 0x042530b2
+[InitResident] iffparse.library: MakeLibrary 0 ms, calling init @ 0x0425b85c
+[VideoCoreGfx] handover: 0 boot display(s) retired
+FMOVEM
+FMOVE to REG
+FMOVE to MEM
+[VC4HVS] ID=0x64647276 DISPCTRL=0x9a0c0fff DISPSTAT=0x00000000 DISPLSTAT=0x30000000
+[VC4HVS] expecting fb: phys=0x3d827000 pitch=7680 1920x1080
+[VC4HVS] ch0: LIST=0000 LACT=0000 CTRL=00000000 BKGND=00000000 STAT=119af000 BASE=50ff3c90
+[VC4HVS] ch1: LIST=0664 LACT=0664 CTRL=80780438 BKGND=01000000 STAT=8001740a BASE=3c8f0800
+[VC4HVS]  walking active list of ch1:
+[VC4HVS]   [1636] entry, 7 words: 47007817 ff000000 44380780 04340000 fd827000 fe00e200 00001e00
+[VC4HVS]     fmt=RGBA8888 order=3 unity=1 valid=1
+[VC4HVS]     pos0: x=0 y=0 alpha=255 pos2: w=1920 h=1080 amode=1
+[VC4HVS]     ptr0=0xfd827000 pitch=7680 <= MATCHES FBALLOC page0 (0x3d827000) pitch-match
+[VC4HVS]   [1643] 0x80000000 END
+[VC4HVS] ch2: LIST=0000 LACT=0000 CTRL=00000000 BKGND=00000000 STAT=10000000 BASE=07ff0000
+[VC4HVS] PV0 @ 0xf2206000: CTRL=00048000 VCTRL=00000000 INTEN=00000000 INTSTAT=00000000 STAT=00000000
+[VC4HVS] PV1 @ 0xf2207000: CTRL=00048000 VCTRL=00000000 INTEN=00000000 INTSTAT=00000000 STAT=00000000
+[VC4HVS] PV2 @ 0xf2807000: CTRL=00177005 VCTRL=00000003 INTEN=00000000 INTSTAT=00000000 STAT=00000444 enabled
+[VC4HVS] PV2: hactive=1920 hfp=88 hsync=44 hbp=148 vactive=1080 vfp=4 vsync=5 vbp=36
+[VC4HVS] fw kernel @4084: 07ebfc00 07e3edf8 004805fd 01dca432 0355769b 0001c6e3 0355769b 01dca432 004805fd 07e3edf8 07ebfc00
+[BootUI] [00:02.140] retargeted to RGB32 framebuffer
+[VC4HVS] takeover: ACTIVE - list 3584, out 1920x1080, fb 1920x1080 -> 1920x1080 at 0,0
+[VC4HVS] vsync: probe window = 3 frames in 100000 us (vtot=1125)
+[BELLATRIX:RIGEL:PERF] 8000388 CCK in 2177 ms over 37494 calls -> 272 ns/CCK, 3673918 CCK/s (103% of realtime), 213 CCK/call
+[VC4HVS] vsync: bit 9 -> 0 ticks
+[VC4HVS] vsync: bit 8 -> 6 ticks
+[VC4HVS] vsync: bit 8 ticks per frame, using it
+[VC4HVS] vsync: step6 W1C + arm INTEN=0x100
+[VC4HVS] vsync: step6 ok, verifying
+[VC4HVS] vsync: alive, 5 ticks during check (count=11)
+[VideoCoreGfx] assembling off-scanout (front page 0x3d827000, rendering to 0x3e010000) so the boot presentation can stay
+[VCGFX:CUR] pos #1 0,0 visible=0 hvs=1 buf=1 base=3584 curoff=0
+[BootUI] [00:02.656] display owned by a native driver
+[InitResident] amigavideo.hidd: MakeLibrary 0 ms, calling init @ 0x043d4aba
+[AmigaVideo] AmigaVideo_Init() *****************************
+[AmigaVideo] AmigaVideo_Init: libbase @ 0x04236b2c
+[AmigaVideo] AmigaVideo_Init: csd @ 0x04236b4e
+[AmigaVideo] AmigaVideo_Init: OOPBase @ 0x020256f0
+[AmigaVideo] initcustom()
+[AmigaVideo] resetcustom()
+[AmigaVideo] resetcustom: GfxBase @ 0x02032fb4
+[AmigaVideo] resetcustom: system_bplcon0 = 0200
+[BELLATRIX:RIGEL:CENSUS] something is drawing
+[AmigaVideo] initcustom: Copperlist0 00001078 (184 bytes)
+[BELLATRIX:RIGEL:CENSUS] frame=154 256x256 pitch=4096 bg=00000000 non-bg=1258/1369 sum=c8b9d640 flags=00
+[AmigaVideo] AmigaVideo_Init: GfxBase @ 0x02032fb4
+[BELLATRIX:RIGEL:CENSUS] background is now 00aaaaaa
+[AmigaVideo:Hidd] Init_AmigaVideoClass()
+[BELLATRIX:RIGEL:CENSUS] frame=155 256x256 pitch=4096 bg=00aaaaaa non-bg=30/1369 sum=296d806a flags=04
+[AmigaVideo:Hidd] AmigaVideoCl__Root__New: Hardware = 'Amiga OCS Chipset PAL Display Hardware'
+[rigel] event=copper_write f0=000000e0 f1=00000000 f2=00001078 f3=00000002
+[AmigaVideo:Hidd] AmigaVideoCl__Root__New: pclock = 7142857
+[rigel] event=copper_write f0=00000100 f1=00000200 f2=0000107c f3=00000004
+[AmigaVideo:Hidd] AmigaVideoCl__Root__New: pclock = 7142857
+[rigel] event=copper_write f0=00000180 f1=00000aaa f2=00001084 f3=00000007
+[AmigaVideo:Hidd] AmigaVideoCl__Root__New: pclock = 7142857
+[BELLATRIX:RIGEL:CENSUS] the picture went empty
+[AmigaVideo:Hidd] AmigaVideoCl__Root__New: pclock = 14285714
+[BELLATRIX:RIGEL:CENSUS] frame=156 256x256 pitch=4096 bg=00aaaaaa non-bg=0/1369 sum=54a363aa flags=0c
+[AmigaVideo:Hidd] AmigaVideoCl__Root__New: pclock = 7142857
+[rigel] event=copper_write f0=000000e0 f1=00000000 f2=00001078 f3=00000002
+[AmigaVideo:Hidd] AmigaVideoCl__Root__New: pclock = 7142857
+[rigel] event=copper_write f0=00000100 f1=00000200 f2=0000107c f3=00000004
+[AmigaVideo:Hidd] AmigaVideoCl__Root__New: pclock = 7142857
+[rigel] event=copper_write f0=00000180 f1=00000aaa f2=00001084 f3=00000007
+[AmigaVideo:Hidd] AmigaVideoCl__Root__New: pclock = 14285714
+[rigel] event=copper_write f0=000000e0 f1=00000000 f2=00001078 f3=00000002
+[AmigaVideo:Hidd] AmigaVideoCl__Root__New()
+[rigel] event=copper_write f0=00000100 f1=00000200 f2=0000107c f3=00000004
+[AmigaVideo:Hidd] AmigaVideoCl__Root__New: tags @ 0x0422e6b8, alloc=3200 used=1640
+[rigel] event=copper_write f0=00000180 f1=00000aaa f2=00001084 f3=00000007
+[AmigaVideo:Hidd] AmigaVideoCl__Root__New: buf @ 0x04236fb8, alloc=1000 used=142
+[rigel] event=copper_write f0=000000e0 f1=00000000 f2=00001078 f3=00000002
+[AmigaVideo:Hidd] AmigaVideoCl__Root__New(): Got object from super
+[rigel] event=copper_write f0=00000100 f1=00000200 f2=0000107c f3=00000004
+[AmigaVideo:Compositor] AmigaVideoCompositor__Root__New()
+[rigel] event=copper_write f0=00000180 f1=00000aaa f2=00001084 f3=00000007
+[AmigaVideo:Hidd] AmigaVideoCl__Root__New(): display Compositor @ 0x042311f0
+[rigel] event=copper_write f0=000000e0 f1=00000000 f2=00001078 f3=00000002
+Exit [AmigaVideo:Hidd] AGFX::New=042373b4
+[rigel] event=copper_write f0=00000100 f1=00000200 f2=0000107c f3=00000004
+[AmigaVideo:Hidd] AmigaVideoCl__Root__Set(1c08:020421e8)
+[rigel] event=copper_write f0=00000180 f1=00000aaa f2=00001084 f3=00000007
+[AmigaVideo:Hidd] AmigaVideoCl__Root__Set: ->8
+[rigel] event=copper_write f0=000000e0 f1=00000000 f2=00001078 f3=00000002
+[AmigaVideo:Hidd] AmigaVideoCl__Root__Set(1c07:3069a15e)
+[rigel] event=copper_write f0=00000100 f1=00000200 f2=0000107c f3=00000004
+[AmigaVideo:Hidd] AmigaVideoCl__Root__Set: ->7
+[rigel] event=copper_write f0=00000180 f1=00000aaa f2=00001084 f3=00000007
+[AmigaVideo:Hidd] AmigaVideoCl__Root__Set(1c0a:020421e8)
+[rigel] event=copper_write f0=000000e0 f1=00000000 f2=00001078 f3=00000002
+[AmigaVideo:Hidd] AmigaVideoCl__Root__Set: ->10
+[rigel] event=copper_write f0=00000100 f1=00000200 f2=0000107c f3=00000004
+[AmigaVideo:Hidd] AmigaVideoCl__Root__Set(1c09:3069a1c0)
+[rigel] event=copper_write f0=00000180 f1=00000aaa f2=00001084 f3=00000007
+[AmigaVideo:Hidd] AmigaVideoCl__Root__Set: ->9
+[rigel] event=copper_write f0=000000e0 f1=00000000 f2=00001078 f3=00000002
+[AmigaVideo] setsprite()
+[rigel] event=copper_write f0=00000100 f1=00000200 f2=0000107c f3=00000004
+[AmigaVideo] setsprite: fmode_spr = 0
+[rigel] event=copper_write f0=00000180 f1=00000aaa f2=00001084 f3=00000007
+[AmigaVideo] setspritevisible()
+[rigel] event=copper_write f0=000000e0 f1=00000000 f2=00001078 f3=00000002
+[BootUI] [00:02.796] display owned by a native driver
+[rigel] event=copper_write f0=00000100 f1=00000200 f2=0000107c f3=00000004
+[AmigaVideo] AmigaVideo_Init: AddDisplayDriver() result: 0
+[rigel] event=copper_write f0=00000180 f1=00000aaa f2=00001084 f3=00000007
+[AmigaVideo:Bitmap] AmigaVideoBM_Init()
+[rigel] event=copper_write f0=000000e0 f1=00000000 f2=00001078 f3=00000002
+[AmigaVideo:Compositor] DisplayServiceTask(0x042311f0)
+[rigel] event=copper_write f0=00000100 f1=00000200 f2=0000107c f3=00000004
+[AmigaVideo:Compositor] DisplayServiceTask: starting up, ThisTask = 0x042312b0
+[rigel] event=copper_write f0=00000180 f1=00000aaa f2=00001084 f3=00000007
+[AmigaVideo:Compositor] DisplayServiceTask: IntuitionBase = 0x0203b848
+[rigel] event=copper_write f0=000000e0 f1=00000000 f2=00001078 f3=00000002
+[InitResident] gadtools.library: MakeLibrary 0 ms, calling init @ 0x044eb3b2
+[rigel] event=copper_write f0=00000100 f1=00000200 f2=0000107c f3=00000004
+[InitResident] workbench.library: MakeLibrary 0 ms, calling init @ 0x044ff3d2
+[rigel] event=copper_write f0=00000180 f1=00000aaa f2=00001084 f3=00000007
+[BootUI] STARTING DOS...
+[rigel] event=copper_write f0=000000e0 f1=00000000 f2=00001078 f3=00000002
+[rigel] event=copper_write f0=00000100 f1=00000200 f2=0000107c f3=00000004
+[rigel] event=copper_write f0=00000180 f1=00000aaa f2=00001084 f3=00000007
+[rigel] event=copper_write f0=000000e0 f1=00000000 f2=00001078 f3=00000002
+[rigel] event=copper_write f0=00000100 f1=00000200 f2=0000107c f3=00000004
+[rigel] event=copper_write f0=00000180 f1=00000aaa f2=00001084 f3=00000007
+[rigel] event=copper_write f0=000000e0 f1=00000000 f2=00001078 f3=00000002
+[rigel] event=copper_write f0=00000100 f1=00000200 f2=0000107c f3=00000004
+[rigel] event=copper_write f0=00000180 f1=00000aaa f2=00001084 f3=00000007
+[rigel] event=copper_write f0=000000e0 f1=00000000 f2=00001078 f3=00000002
+[rigel] event=copper_write f0=00000100 f1=00000200 f2=0000107c f3=00000004
+[rigel] event=copper_write f0=00000180 f1=00000aaa f2=00001084 f3=00000007
+[rigel] event=copper_write f0=000000e0 f1=00000000 f2=00001078 f3=00000002
+[rigel] event=copper_write f0=00000100 f1=00000200 f2=0000107c f3=00000004
+[rigel] event=copper_write f0=00000180 f1=00000aaa f2=00001084 f3=00000007
+[rigel] event=copper_write f0=000000e0 f1=00000000 f2=00001078 f3=00000002
+[rigel] event=copper_write f0=00000100 f1=00000200 f2=0000107c f3=00000004
+[rigel] event=copper_write f0=00000180 f1=00000aaa f2=00001084 f3=00000007
+[rigel] event=copper_write f0=000000e0 f1=00000000 f2=00001078 f3=00000002
+[rigel] event=copper_write f0=00000100 f1=00000200 f2=0000107c f3=00000004
+[rigel] event=copper_write f0=00000180 f1=00000aaa f2=00001084 f3=00000007
+[rigel] event=copper_write f0=000000e0 f1=00000000 f2=00001078 f3=00000002
+[rigel] event=copper_write f0=00000100 f1=00000200 f2=0000107c f3=00000004
+[rigel] event=copper_write f0=00000180 f1=00000aaa f2=00001084 f3=00000007
+[rigel] event=copper_write f0=000000e0 f1=00000000 f2=00001078 f3=00000002
+[rigel] event=copper_write f0=00000100 f1=00000200 f2=0000107c f3=00000004
+[rigel] event=copper_write f0=00000180 f1=00000aaa f2=00001084 f3=00000007
+[rigel] event=copper_write f0=000000e0 f1=00000000 f2=00001078 f3=00000002
+[rigel] event=copper_write f0=00000100 f1=00000200 f2=0000107c f3=00000004
+[rigel] event=copper_write f0=00000180 f1=00000aaa f2=00001084 f3=00000007
+[rigel] event log silenced after 64 events
+[LDDemon] OpenLibrary("setpatch.library", 41) opened but returned NULL; caller=0451ac92 task=C:SetPatch
+[InitResident] poseidon.library: MakeLibrary 0 ms, calling init @ 0x0464c35c
+[InitResident] asixeth.class: MakeLibrary 0 ms, calling init @ 0x0467fc0c
+[InitResident] bluetooth.class: MakeLibrary 0 ms, calling init @ 0x046871ec
+[BELLATRIX:RIGEL:PERF] 12000582 CCK in 3314 ms over 56276 calls -> 276 ns/CCK, 3620190 CCK/s (102% of realtime), 213 CCK/call
+[InitResident] bootkeyboard.class: MakeLibrary 0 ms, calling init @ 0x04696564
+[InitResident] bootmouse.class: MakeLibrary 0 ms, calling init @ 0x0469a904
+[InitResident] cdcacm.class: MakeLibrary 0 ms, calling init @ 0x0469f254
+[InitResident] cdceth.class: MakeLibrary 0 ms, calling init @ 0x046a5afc
+[InitResident] dfu.class: MakeLibrary 0 ms, calling init @ 0x046abe8c
+[InitResident] dm9601eth.class: MakeLibrary 0 ms, calling init @ 0x046b1474
+[InitResident] egalaxtouch.class: MakeLibrary 0 ms, calling init @ 0x046b78cc
+[InitResident] ethwrap.class: MakeLibrary 0 ms, calling init @ 0x046bcccc
+[InitResident] felsunxi.class: MakeLibrary 0 ms, calling init @ 0x046c2c4c
+[ELF Loader] exec section 1 at 0x046d092c, 263 KB
+[InitResident] muimaster.library: MakeLibrary 0 ms, calling init @ 0x046d09cc
+[InitResident] coolimages.library: MakeLibrary 0 ms, calling init @ 0x046c5c4c
+[InitResident] cybergraphics.library: MakeLibrary 0 ms, calling init @ 0x046caa14
+[InitResident] rexxsyslib.library: MakeLibrary 0 ms, calling init @ 0x04832af4
+[InitResident] commodities.library: MakeLibrary 0 ms, calling init @ 0x048365dc
+[InitResident] diskfont.library: MakeLibrary 0 ms, calling init @ 0x0483c204
+[ELF Loader] exec section 1 at 0x04846ecc, 80 KB
+[InitResident] asl.library: MakeLibrary 0 ms, calling init @ 0x04847472
+[InitResident] datatypes.library: MakeLibrary 0 ms, calling init @ 0x048768dc
+[InitResident] muiscreen.library: MakeLibrary 0 ms, calling init @ 0x0487f57c
+[ELF Loader] exec section 1 at 0x048859ec, 82 KB
+[InitResident] hid.class: MakeLibrary 0 ms, calling init @ 0x04885a8c
+[InitResident] hub.class: MakeLibrary 0 ms, calling init @ 0x048a9d6c
+[InitResident] hubss.class: MakeLibrary 0 ms, calling init @ 0x048ae464
+[InitResident] lan78xx.class: MakeLibrary 0 ms, calling init @ 0x048b4470
+[InitResident] massstorage.class: MakeLibrary 0 ms, calling init @ 0x048bc920
+[InitResident] moschipeth.class: MakeLibrary 0 ms, calling init @ 0x048d0140
+[InitResident] palmpda.class: MakeLibrary 0 ms, calling init @ 0x048d6ea0
+[InitResident] pegasus.class: MakeLibrary 0 ms, calling init @ 0x048dcc08
+[InitResident] printer.class: MakeLibrary 0 ms, calling init @ 0x048e3460
+[InitResident] ptp.class: MakeLibrary 0 ms, calling init @ 0x048e89c0
+[InitResident] rawwrap.class: MakeLibrary 0 ms, calling init @ 0x048f2120
+[InitResident] rndis.class: MakeLibrary 0 ms, calling init @ 0x048f8a08
+[InitResident] serialcp210x.class: MakeLibrary 0 ms, calling init @ 0x048ff6e0
+[InitResident] serialpl2303.class: MakeLibrary 0 ms, calling init @ 0x04902290
+[BELLATRIX:RIGEL:PERF] 16000776 CCK in 4460 ms over 75138 calls -> 278 ns/CCK, 3587267 CCK/s (101% of realtime), 212 CCK/call
+[InitResident] simplemidi.class: MakeLibrary 0 ms, calling init @ 0x04906378
+[InitResident] stir4200.class: MakeLibrary 0 ms, calling init @ 0x0490a658
+[InitResident] usbaudio.class: MakeLibrary 0 ms, calling init @ 0x049118c8
+[ELF Loader] exec section 1 at 0x0455c8cc, 111 KB
+[InitResident] bluetooth.library: MakeLibrary 0 ms, calling init @ 0x0455c96c
+[ELF Loader] exec section 1 at 0x04594614, 83 KB
+[InitResident] bthid.class: MakeLibrary 0 ms, calling init @ 0x045946b4
+[SDHost00] 512 cmds, 7848 blocks (3924 KB)
+[InitResident] serial.device: MakeLibrary 0 ms, calling init @ 0x0453a5c6
+[LDDemon] OpenLibrary("DRIVERS:serial.hidd", 0) opened but returned NULL; caller=0453ac0e task=Lib & Dev Loader Daemon
+[BootUI] STARTING SERVICES...
+[BELLATRIX:RIGEL:PERF] 20000970 CCK in 5598 ms over 94004 calls -> 279 ns/CCK, 3572447 CCK/s (100% of realtime), 212 CCK/call
+[BELLATRIX:RIGEL:PERF] 24001071 CCK in 6734 ms over 112866 calls -> 280 ns/CCK, 3563673 CCK/s (100% of realtime), 212 CCK/call
+[BELLATRIX:LIVE] pc=0425cc20 sr=0010 arm=0 ipl=0
+[InitResident] usb2otg.device: MakeLibrary 0 ms, calling init @ 0x04618d0e
+[USB2OTG] HS OTG Core Release: OT2.80a
+[USB2OTG] Architecture: 2 - Internal DMA
+[BELLATRIX:RIGEL:PERF] 28001131 CCK in 7874 ms over 131727 calls -> 281 ns/CCK, 3556096 CCK/s (100% of realtime), 212 CCK/call
+[BELLATRIX:LIVE] pc=306a422c sr=0000 arm=0 ipl=0
+[USB2OTG] HS OTG USB Driver Initialised
+[USB2OTG] Init: Core soft reset, GRSTCTL=80000000
+[USB2OTG] Init: CSFTRST written, GRSTCTL=80000000
+[USB2OTG] Init: Core reset complete, GRSTCTL=80000000
+[USB2OTG] Host clock: 30-60Mhz (default)
+[USB2OTG] Init: Halting 8 host channels
+[USB2OTG] Init: Powering On Host Port
+[USB2OTG] Init: Device connected, resetting port
+[BELLATRIX:RIGEL] VBLANK 512 at 30450688 CCK
+[BELLATRIX:RIGEL:PERF] 32001325 CCK in 9024 ms over 150594 calls -> 282 ns/CCK, 3546042 CCK/s (99% of realtime), 212 CCK/call
+[InitResident] brcmfw.fwl: MakeLibrary 0 ms, calling init @ 0x0463f44c
+[BELLATRIX:LIVE] pc=3061efd0 sr=2618 arm=0 ipl=0
+[InitResident] rtlbtv1.fwl: MakeLibrary 0 ms, calling init @ 0x046408fc
+[InitResident] rtlbtv2.fwl: MakeLibrary 0 ms, calling init @ 0x0464260c
+[intc] irq 9 dispatched 4096 times
+[InitResident] bthciuart.device: MakeLibrary 0 ms, calling init @ 0x04646b06
+[BTUART] power: GPIO 128 -> 1, result 0
+[BTUART] rx interrupt armed on irq 57
+[BTUART] configure: baud=115200 clock=48000000 divisor=26/3 flags=0x1
+[bthciuart] transport up at 115200 baud
+[bthciuart] claimed the PL011 at 115200 baud
+[intc] still pending after 4 rounds: arm=00000000 gpu0=00000200 gpu1=00000000
+[intc] still pending after 4 rounds: arm=00000000 gpu0=00000008 gpu1=00000000
+[intc] still pending after 4 rounds: arm=00000000 gpu0=00000200 gpu1=00000000
+[intc] still pending after 4 rounds: arm=00000000 gpu0=00000200 gpu1=00000000
+[intc] still pending after 4 rounds: arm=00000000 gpu0=00000200 gpu1=00000000
+[intc] still pending after 4 rounds: arm=00000000 gpu0=00000008 gpu1=00000000
+[intc] still pending after 4 rounds: arm=00000000 gpu0=00000200 gpu1=00000000
+[intc] still pending after 4 rounds: arm=00000000 gpu0=00000200 gpu1=00000000
+[intc] still pending after 4 rounds: arm=00000000 gpu0=00000000 gpu1=02000000
+[intc] irq 9 dispatched 8192 times
+[BELLATRIX:LIVE] pc=04647200 sr=0000 arm=0 ipl=0
+[intc] still pending after 4 rounds: arm=00000000 gpu0=00000200 gpu1=00000000
+[intc] still pending after 4 rounds: arm=00000000 gpu0=00000200 gpu1=00000000
+[intc] still pendi[BELLATRIX:RIGEL:PERF] 36001519 CCK in 10173 ms over 169455 calls -> 282 ns/CCK, 3538869 CCK/s (99% of realtime), 212 CCK/call
+ng after 4 rounds: arm=00000000 gpu0=00000200 gpu1=00000000
+[intc] still pending after 4 rounds: arm=00000000 gpu0=00000200 gpu1=00000000
+[BELLATRIX:LIVE] pc=306a4e14 sr=0008 arm=0 ipl=0
+[intc] irq 9 dispatched 16384 times
+[BELLATRIX:RIGEL:PERF] 40001713 CCK in 11325 ms over 188317 calls -> 283 ns/CCK, 3532037 CCK/s (99% of realtime), 212 CCK/call
+[BELLATRIX:LIVE] pc=306a4608 sr=0008 arm=0 ipl=0
+[BELLATRIX:RIGEL:PERF] 44001839 CCK in 12478 ms over 207179 calls -> 283 ns/CCK, 3526255 CCK/s (99% of realtime), 212 CCK/call
+[InitResident] lowlevel.library: MakeLibrary 0 ms, calling init @ 0x04c8dd20
+[BELLATRIX:LIVE] pc=306a4dce sr=0000 arm=0 ipl=0
+[intc] still pending after 4 rounds: arm=00000000 gpu0=00000000 gpu1=02000000
+[intc] still pending after 4 rounds: arm=00000000 gpu0=00000200 gpu1=00000000
+[intc] irq 9 dispatched 32768 times
+[intc] still pending after 4 rounds: arm=00000000 gpu0=00000200 gpu1=00000000
+[BELLATRIX:RIGEL:PERF] 48001874 CCK in 13625 ms over 226045 calls -> 283 ns/CCK, 3522859 CCK/s (99% of realtime), 212 CCK/call
+[intc] still pending after 4 rounds: arm=00000000 gpu0=00000200 gpu1=00000000
+[BELLATRIX:LIVE] pc=046471e0 sr=0004 arm=0 ipl=0
+[intc] still pending after 4 rounds: arm=00000000 gpu0=00000200 gpu1=00000000
+[BELLATRIX:LIVE] pc=3061ee30 sr=2604 arm=0 ipl=0
+[BELLATRIX:RIGEL:PERF] 52002068 CCK in 14770 ms over 244908 calls -> 284 ns/CCK, 3520675 CCK/s (99% of realtime), 212 CCK/call
+[BTUART] rx status 0x5
+[bthciuart] unknown H4 packet type 0x00, dropping a byte
+[BELLATRIX:LIVE] pc=3061e89a sr=2708 arm=0 ipl=0
+[BTUART] rx status 0x8 OVERRUN
+[intc] still pending after 4 rounds: arm=00000000 gpu0=00000200 gpu1=02000000
+[BELLATRIX:RIGEL:PERF] 56002262 CCK in 15921 ms over 263769 calls -> 284 ns/CCK, 3517378 CCK/s (99% of realtime), 212 CCK/call
+[BELLATRIX:LIVE] pc=3061ed58 sr=2604 arm=0 ipl=0
+[intc] still pending after 4 rounds: arm=00000000 gpu0=00000200 gpu1=00000000
+[BELLATRIX:RIGEL:CENSUS] frame=1000 256x256 pitch=4096 bg=00aaaaaa non-bg=0/1369 sum=54a363aa flags=08
+[BELLATRIX:RIGEL:PERF] 60002456 CCK in 17074 ms over 282632 calls -> 284 ns/CCK, 3514212 CCK/s (99% of realtime), 212 CCK/call
+[BELLATRIX:RIGEL] VBLANK 1024 at 60901376 CCK
+[BELLATRIX:LIVE] pc=3061ee12 sr=2604 arm=0 ipl=0
+[BELLATRIX:RIGEL:PERF] 64002607 CCK in 18226 ms over 301498 calls -> 284 ns/CCK, 3511437 CCK/s (99% of realtime), 212 CCK/call
+[intc] irq 9 dispatched 65536 times
+[BELLATRIX:LIVE] pc=3061e89a sr=2708 arm=0 ipl=0
+[BELLATRIX:LIVE] pc=3061e89a sr=2708 arm=0 ipl=0
+[BELLATRIX:RIGEL:PERF] 68002617 CCK in 19379 ms over 320359 calls -> 284 ns/CCK, 3509047 CCK/s (98% of realtime), 212 CCK/call
+[intc] still pending after 4 rounds: arm=00000000 gpu0=00000200 gpu1=00000000
+[BELLATRIX:LIVE] pc=3061e89a sr=2708 arm=0 ipl=0
+[BELLATRIX:RIGEL:PERF] 72002811 CCK in 20532 ms over 339222 calls -> 285 ns/CCK, 3506825 CCK/s (98% of realtime), 212 CCK/call
+[BELLATRIX:LIVE] pc=3061e89a sr=2708 arm=0 ipl=0
+[BELLATRIX:RIGEL:PERF] 76003005 CCK in 21684 ms over 358084 calls -> 285 ns/CCK, 3504890 CCK/s (98% of realtime), 212 CCK/call
+[BELLATRIX:LIVE] pc=30600cfe sr=2601 arm=0 ipl=0
+[BELLATRIX:LIVE] pc=043d64d0 sr=2600 arm=0 ipl=0
+[BELLATRIX:LIVE] pc=043d64d0 sr=2600 arm=0 ipl=0
+[BELLATRIX:LIVE] pc=043d6e80 sr=2604 arm=0 ipl=0
+[intc] still pending after 4 rounds: arm=00000000 gpu0=00000200 gpu1=00000000
+[InitResident] decorator.library: MakeLibrary 0 ms, calling init @ 0x04c705f8
+[InitResident] decortheme.library: MakeLibrary 0 ms, calling init @ 0x04943f98
+[intc] still pending after 4 rounds: arm=00000000 gpu0=00000200 gpu1=00000000
+[intc] still pending after 4 rounds: arm=00000000 gpu0=00000200 gpu1=00000400
+[intc] still pending after 4 rounds: arm=00000000 gpu0=00000200 gpu1=00000000
+[InitResident] png.datatype: MakeLibrary 0 ms, calling init @ 0x0494d242
+[InitResident] picture.datatype: MakeLibrary 0 ms, calling init @ 0x04954ce6
+[intc] still pending after 4 rounds: arm=00000000 gpu0=00000200 gpu1=00000000
+[SDHost00] 1024 cmds, 8020 KB, 4096 KB in 22499 ms = 182 KB/s  [wait 1123 ms, cache 3 ms, copy 0 ms]
+[SDHost00]   command total 1231 ms of which transfer 1123 ms
+[SDHost00]   direct 501, bounced 7 unaligned + 0 unreachable
+[InitResident] dos64.library: MakeLibrary 0 ms, calling init @ 0x0495fc26
+[intc] still pending after 4 rounds: arm=00000000 gpu0=00000200 gpu1=00000000
+[intc] still pending after 4 rounds: arm=00000000 gpu0=00000200 gpu1=00000000
+[ELF Loader] exec section 1 at 0x0496c638, 107 KB
+[BELLATRIX:LIVE] pc=043d6e80 sr=2604 arm=0 ipl=0
+[InitResident] png.library: MakeLibrary 0 ms, calling init @ 0x0496c6aa
+[InitResident] z1.library: MakeLibrary 0 ms, calling init @ 0x04994fca
+[ELF Loader] exec section 1 at 0x049aa770, 92 KB
+[InitResident] posixc.library: MakeLibrary 5 ms, calling init @ 0x049aa7e2
+FMUL
+FBcc
+FCMP
+FADD
+FMOVE from SPECIAL
+FMOVE to SPECIAL
+FDIV
+[BELLATRIX:RIGEL] VBLANK 1536 at 91352064 CCK
+[BELLATRIX:LIVE] pc=043d6e80 sr=2604 arm=0 ipl=0
+[BELLATRIX:LIVE] pc=043d6e80 sr=2604 arm=0 ipl=0
+[InitResident] kms.library: MakeLibrary 0 ms, calling init @ 0x0582a936
+[intc] irq 9 dispatched 131072 times
+[intc] still pending after 4 rounds: arm=00000000 gpu0=00000200 gpu1=00000400
+[intc] still pending after 4 rounds: arm=00000000 gpu0=00000200 gpu1=00000000
+[intc] still pending after 4 rounds: arm=00000000 gpu0=00000200 gpu1=00000000
+[intc] still pending after 4 rounds: arm=00000000 gpu0=00000200 gpu1=00000000
+[intc] still pending after 4 rounds: arm=00000000 gpu0=00000200 gpu1=00000000
+[BELLATRIX:LIVE] pc=043d6e80 sr=2604 arm=0 ipl=0
+[VCGFX:CUR] pos #2 0,0 visible=0 hvs=1 buf=1 base=3584 curoff=0
+[BELLATRIX:LIVE] pc=043d6e80 sr=2604 arm=0 ipl=0
+[ELF Loader] exec section 1 at 0x05854bc0, 199 KB
+[InitResident] stdcio.library: MakeLibrary 0 ms, calling init @ 0x058a39ae
+[LDDemon] OpenLibrary("bsdsocket.library", 0) opened but returned NULL; caller=05886558 task=AROSTCP
+[InitResident] fd.library: MakeLibrary 0 ms, calling init @ 0x05bfa780
+[InitResident] bwfm.device: MakeLibrary 0 ms, calling init @ 0x05bff5e2
+[WIFI:DEV] init OK: bwfm.resource present, attach deferred
+[WIFI:DEV] open begin: unit 0, flags 0x00000000
+[WIFI:DEV] firmware bring-up begin
+[WIFI:BWFM] attach begin
+[WIFI:SDIO] probe begin: power, 32 kHz clock, CMD0/5/3/7
+[WIFI:SDIO] probe OK: OCR 0xa0ffff00, 2 function(s), RCA 0x0001
+[WIFI:SDIO] function 1 ready: IOEN=0x02 IORDY=0x02
+[WIFI:BWFM] chip ID 0x1541a9a6: id 43430 rev 1 type 1
+[WIFI:BWFM] BCM43430 SOCRAM bank 3 remap disabled: PDA=0x00000000
+[WIFI:BWFM] attach OK: 7 cores, RAM 0x000000/512 KB
+[WIFI:DEV] reading firmware 'DEVS:Firmware/brcmfmac43430-sdio.bin'
+[WIFI:DEV] blobs ready: firmware 400447, nvram text 1121, binary 684 bytes
+[WIFI:BWFM] RAM bytes 00 00 00 00 c5 22 00 00
+[WIFI:BWFM] firmware 400447 bytes uploaded and verified in 134 ms
+[WIFI:BWFM] CM3 before release: ioctl=0x00000003 reset=0x00000001
+[WIFI:BWFM] CM3 released: ioctl=0x00000001 reset=0x00000000
+[WIFI:BWFM] CM3 after 1 ms: ioctl=0x00000001 reset=0x00000000
+[WIFI:BWFM] clock 0x48 | 0x10 -> CHIPCLKCSR=0xd8 (HT available)
+[WIFI:SDIO] function 2 ready: IOEN=0x06 IORDY=0x06
+[WIFI:BWFM] bus start OK: SDPCM 4, function 2 ready
+[WIFI:BWFM] firmware ready
+[WIFI:DEV] firmware start OK
+[WIFI:DEV] open: firmware online
+[WIFI:DEV] open OK: unit 0, error 0
+[BELLATRIX:LIVE] pc=306212ea sr=0009 arm=0 ipl=0
+[ELF Loader] exec section 1 at 0x05d19450, 238 KB
+[LDDemon] OpenLibrary("LIBS:MUI.MiamiPanel", 0) opened but returned NULL; caller=058721b2 task=NETTRACE
+[AROSTCP] Opening log file 'T:Log/Syslog' failed
+[BELLATRIX:LIVE] pc=306c4704 sr=0000 arm=0 ipl=0
+[ELF Loader] exec section 1 at 0x05d17848, 118 KB
+[WIFI:DEV] open begin: unit 0, flags 0x00000000
+[WIFI:DEV] open OK: unit 0, error 0
+[BootUI] STARTING WANDERER...
+[ELF Loader] exec section 1 at 0x05fafccc, 86 KB
+[BELLATRIX:LIVE] pc=3061ed58 sr=2604 arm=0 ipl=0
+[InitResident] IconDrawerList.mui: MakeLibrary 0 ms, calling init @ 0x060f64ae
+[InitResident] IconList.mui: MakeLibrary 0 ms, calling init @ 0x060fa79a
+[InitResident] IconVolumeList.mui: MakeLibrary 0 ms, calling init @ 0x061187aa
+[VCGFX:CUR] pos #3 0,0 visible=1 hvs=1 buf=1 base=3648 curoff=7
+[BELLATRIX:LIVE] pc=3061ed58 sr=2604 arm=0 ipl=0
+[VC4HVS] ID=0x64647276 DISPCTRL=0x9a0c0fff DISPSTAT=0x00000000 DISPLSTAT=0x30000000
+[VC4HVS] expecting fb: phys=0x3d827000 pitch=7680 1920x1080
+[VC4HVS] ch0: LIST=0000 LACT=0000 CTRL=00000000 BKGND=00000000 STAT=119af000 BASE=50ff3c90
+[VC4HVS] ch1: LIST=0664 LACT=0664 CTRL=80780438 BKGND=01000000 STAT=a001d08c BASE=3c8f0800
+[VC4HVS]  walking active list of ch1:
+[VC4HVS]   [1636] entry, 7 words: 47007817 ff000000 44380780 00c30000 fd827000 fd9f8000 00001e00
+[VC4HVS]     fmt=RGBA8888 order=3 unity=1 valid=1
+[VC4HVS]     pos0: x=0 y=0 alpha=255 pos2: w=1920 h=1080 amode=1
+[VC4HVS]     ptr0=0xfd827000 pitch=7680 <= MATCHES FBALLOC page0 (0x3d827000) pitch-match
+[VC4HVS]   [1643] 0x80000000 END
+[VC4HVS] ch2: LIST=0000 LACT=0000 CTRL=00000000 BKGND=00000000 STAT=10000000 BASE=07ff0000
+[VC4HVS] PV0 @ 0xf2206000: CTRL=00048000 VCTRL=00000000 INTEN=00000000 INTSTAT=00000000 STAT[BootUI] [00:36.356] retargeted to RGB32 framebuffer
+=00000000
+[VC4HVS] PV1 @ 0xf2207000: CTRL=00048000 VCTRL=00000000 INTEN=00000000 INTSTAT=00000000 STAT=00000000
+[VC4HVS] PV2 @ 0xf2807000: CTRL=00177005 VCTRL=00000003 INTEN=00000100 INTSTAT=00000000 STAT=00000444 enabled
+[VC4HVS] PV2: hactive=1920 hfp=88 hsync=44 hbp=148 vactive=1080 vfp=4 vsync=5 vbp=36
+[VC4HVS] fw kernel @4084: 07ebfc00 07e3edf8 004805fd 01dca432 0355769b 0001c6e3 0355769b 01dca432 004805fd 07e3edf8 07ebfc00
+[VC4HVS] takeover: ACTIVE - list 3584, out 1920x1080, fb 1920x1080 -> 1920x1080 at 0,0
+[VC4HVS] vsync: step6 W1C + arm INTEN=0x100
+[VC4HVS] vsync: step6 ok, verifying
+[VC4HVS] vsync: alive, 5 ticks during check (count=2040)
+[VideoCoreGfx] assembling off-scanout (front page 0x3d827000, rendering to 0x3e010000) so the boot presentation can stay
+[BELLATRIX:LIVE] pc=04247fee sr=0005 arm=0 ipl=0
+[BELLATRIX:RIGEL:CENSUS] frame=2000 256x256 pitch=4096 bg=00aaaaaa non-bg=0/1369 sum=54a363aa flags=08
+[BootUI] [00:37.654] holding the display
+[AmigaVideo:Hidd] AmigaVideoDisplay__Hidd_Display__ShowViewPorts: first ViewPort @ 0x00000000
+[AmigaVideo:Compositor] AmigaVideoCompositor__Hidd_Compositor__BitMapStackChanged()
+[AmigaVideo:Compositor] AmigaVideoCompositor__Hidd_Compositor__BitMapStackChanged:  no visible screens .. blanking
+[AmigaVideo] resetmode()
+[AmigaVideo] resetcustom()
+[AmigaVideo] resetcustom: GfxBase @ 0x02032fb4
+[AmigaVideo] resetcustom: system_bplcon0 = 0200
+[bthciuart] unknown H4 packet type 0x48, dropping a byte
+[bthciuart] unknown H4 packet type 0x0f, dropping a byte
+[bthciuart] unknown H4 packet type 0x32, dropping a byte
+[bthciuart] unknown H4 packet type 0xf5, dropping a byte
+[bthciuart] unknown H4 packet type 0x66, dropping a byte
+[bthciuart] unknown H4 packet type 0x5d, dropping a byte
+[InitResident] IconListview.mui: MakeLibrary 0 ms, calling init @ 0x06afdb62
+[BELLATRIX:RIGEL] VBLANK 2048 at 121802752 CCK
+[BELLATRIX:LIVE] pc=3061edaa sr=2609 arm=0 ipl=0
+[BELLATRIX:LIVE] pc=3061ed58 sr=2604 arm=0 ipl=0
+[InitResident] jpeg.datatype: MakeLibrary 0 ms, calling init @ 0x069cecce
+[SDHost00] 1536 cmds, 12116 KB, 4096 KB in 12000 ms = 341 KB/s  [wait 562 ms, cache 1 ms, copy 0 ms]
+[SDHost00]   command total 645 ms of which transfer 562 ms
+[SDHost00]   direct 757, bounced 7 unaligned + 0 unreachable
+[ELF Loader] exec section 1 at 0x069d9298, 135 KB
+[InitResident] jfif.library: MakeLibrary 0 ms, calling init @ 0x069d930a
+[BELLATRIX:LIVE] pc=069f958c sr=0009 arm=0 ipl=0
+[BELLATRIX:LIVE] pc=069f1d00 sr=0004 arm=0 ipl=0
+[BELLATRIX:LIVE] pc=069e42ce sr=0000 arm=0 ipl=0
+[BELLATRIX:LIVE] pc=069e42ce sr=0000 arm=0 ipl=0
+[BELLATRIX:LIVE] pc=049571fc sr=0004 arm=0 ipl=0
+[BELLATRIX:LIVE] pc=04957274 sr=0009 arm=0 ipl=0
+[BELLATRIX:LIVE] pc=3061edaa sr=2609 arm=0 ipl=0
+[BootUI] [00:46.994] hold released: icons
+[BootUI] [00:46.994] display takeover
+[BELLATRIX:LIVE] pc=3061edaa sr=2609 arm=0 ipl=0
+[BELLATRIX:RIGEL] VBLANK 2560 at 152253440 CCK
+[BELLATRIX:LIVE] pc=30622b90 sr=2600 arm=0 ipl=0
+Hunk type 0x000000 not implemented
+[BELLATRIX:LIVE] pc=3061e89a sr=2708 arm=0 ipl=0
+[BELLATRIX:LIVE] pc=043d64d0 sr=2600 arm=0 ipl=0
+[BELLATRIX:LIVE] pc=043d64d0 sr=2600 arm=0 ipl=0
+[intc] irq 9 dispatched 262144 times
+[BELLATRIX:LIVE] pc=043d64d0 sr=2600 arm=0 ipl=0
+[BELLATRIX:LIVE] pc=043d64d0 sr=2600 arm=0 ipl=0
+[BELLATRIX:LIVE] pc=043d6e80 sr=2604 arm=0 ipl=0
+[BELLATRIX:LI[intc] still pending after 4 rounds: arm=00000000 gpu0=00000000 gpu1=00000400
+VE] pc=043d6e80 sr=2604 arm=0 ipl=0
+[intc] still pending after 4 rounds: arm=00000000 gpu0=00000200 gpu1=00000000
+[intc] still pending after 4 rounds: arm=00000000 gpu0=00000200 gpu1=00000000
+[intc] still pending after 4 rounds: arm=00000000 gpu0=00000200 gpu1=00000000
+[intc] still pending after 4 rounds: arm=00000000 gpu0=00000200 gpu1=00000000
+[BELLATRIX:RIGEL:CENSUS] frame=3000 256x256 pitch=4096 bg=00aaaaaa non-bg=0/1369 sum=54a363aa flags=08
+[BELLATRIX:LIVE] pc=043d6e80 sr=2604 arm=0 ipl=0
+[BELLATRIX:RIGEL] VBLANK 3072 at 182704128 CCK
+[BELLATRIX:LIVE] pc=043d6e80 sr=2604 arm=0 ipl=0
+[BELLATRIX:LIVE] pc=043d6e80 sr=2604 arm=0 ipl=0
+[BELLATRIX:LIVE] pc=043d6e80 sr=2604 arm=0 ipl=0
+[BELLATRIX:LIVE] pc=043d6e80 sr=2604 arm=0 ipl=0
+[BELLATRIX:LIVE] pc=3061e89a sr=2708 arm=0 ipl=0
+[BELLATRIX:LIVE] pc=3061e89a sr=2708 arm=0 ipl=0
+[BELLATRIX:LIVE] pc=3061e89a sr=2708 arm=0 ipl=0
+[BELLATRIX:LIVE] pc=3061e89a sr=2708 arm=0 ipl=0
+[BELLATRIX:LIVE] pc=3061e89a sr=2708 arm=0 ipl=0
+[BELLATRIX:LIVE] pc=3061e89a sr=2708 arm=0 ipl=0
+[BELLATRIX:RIGEL] VBLANK 3584 at 213154816 CCK
+[BELLATRIX:LIVE] pc=3061e89a sr=2708 arm=0 ipl=0
+[BELLATRIX:LIVE] pc=3061e89a sr=2708 arm=0 ipl=0
+[BELLATRIX:LIVE] pc=3061e89a sr=2708 arm=0 ipl=0
+[BELLATRIX:LIVE] pc=3061e89a sr=2708 arm=0 ipl=0
+[VCGFX:CUR] pos #4 7,1 visible=1 hvs=1 buf=1 base=3584 curoff=7
+[VCGFX:CUR] pos #5 39,10 visible=1 hvs=1 buf=1 base=3584 curoff=7
+[VCGFX:CUR] pos #6 144,47 visible=1 hvs=1 buf=1 base=3584 curoff=7
+[VCGFX:CUR] pos #7 271,70 visible=1 hvs=1 buf=1 base=3584 curoff=7
+[VCGFX:CUR] pos #8 398,136 visible=1 hvs=1 buf=1 base=3584 curoff=7
+[intc] irq 42 dispatched 4096 times
+[BELLATRIX:LIVE] pc=3061e89a sr=2708 arm=0 ipl=0
+[BELLATRIX:LIVE] pc=0461d40a sr=2604 arm=0 ipl=0
+[BELLATRIX:LIVE] pc=3061e89a sr=2708 arm=0 ipl=0
+[BELLATRIX:LIVE] pc=0461d2b6 sr=2604 arm=0 ipl=0
+[BELLATRIX:RIGEL:CENSUS] frame=4000 256x256 pitch=4096 bg=00aaaaaa non-bg=0/1369 sum=54a363aa flags=08
+[BELLATRIX:LIVE] pc=3061edec sr=260d arm=0 ipl=0
+[VCGFX:CUR] pos #64 147,152 visible=1 hvs=1 buf=1 base=3584 curoff=7
+[BELLATRIX:LIVE] pc=3061edec sr=260d arm=0 ipl=0
+[BELLATRIX:LIVE] pc=0461d4b8 sr=2610 arm=0 ipl=0
+[BELLATRIX:LIVE] pc=3061ee56 sr=2604 arm=0 ipl=0
+[BELLATRIX:LIVE] pc=30620916 sr=0010 arm=0 ipl=0
+[BELLATRIX:LIVE] pc=3061f9e4 sr=2610 arm=1 ipl=0
+[VCGFX:CUR] pos #128 183,125 visible=1 hvs=1 buf=1 base=3584 curoff=7
+[BELLATRIX:LIVE] pc=046200d2 sr=2608 arm=0 ipl=0
+[BELLATRIX:LIVE] pc=020011ca sr=0000 arm=0 ipl=0
+[intc] still pending after 4 rounds: arm=00000000 gpu0=00000000 gpu1=00000400
+[BELLATRIX:LIVE] pc=0461d07c sr=2600 arm=0 ipl=0
+[intc] irq 3 dispatched 4096 times
+[intc] still pending after 4 rounds: arm=00000000 gpu0=00000200 gpu1=00000000
+[intc] still pending after 4 rounds: arm=00000000 gpu0=00000200 gpu1=00000000
+[BELLATRIX:LIVE] pc=30659c32 sr=0009 arm=0 ipl=0
+[intc] still pending after 4 rounds: arm=00000000 gpu0=00000200 gpu1=00000000
+[BELLATRIX:LIVE] pc=044ec438 sr=0000 arm=0 ipl=0
+[intc] still pending after 4 rounds: arm=00000000 gpu0=00000200 gpu1=00000000
+[BELLATRIX:LIVE] pc=3062442c sr=0001 arm=0 ipl=0
+[BELLATRIX:LIVE] pc=0461d40a sr=2604 arm=0 ipl=0
+[BELLATRIX:LIVE] pc=043d64d0 sr=2600 arm=0 ipl=0
+[BELLATRIX:LIVE] pc=043d64d0 sr=2600 arm=0 ipl=0
+[BELLATRIX:LIVE] pc=043d64d0 sr=2600 arm=0 ipl=0
+[BELLATRIX:LIVE] pc=043d6e80 sr=2604 arm=0 ipl=0
+[BELLATRIX:LIVE] pc=043d6e80 sr=2604 arm=0 ipl=0
+[BELLATRIX:RIGEL:CENSUS] frame=5000 256x256 pitch=4096 bg=00aaaaaa non-bg=0/1369 sum=54a363aa flags=08
+[BELLATRIX:LIVE] pc=043d6e80 sr=2604 arm=0 ipl=0
+[intc] irq 9 dispatched 524288 times
+[BELLATRIX:LIVE] pc=306d9a44 sr=0000 arm=0 ipl=0
+[VCGFX:CUR] pos #192 93,125 visible=1 hvs=1 buf=1 base=3584 curoff=7
+[BELLATRIX:LIVE] pc=306d99c8 sr=0000 arm=0 ipl=0
+[BELLATRIX:LIVE] pc=306d9a64 sr=0000 arm=0 ipl=0
+[BELLATRIX:LIVE] pc=0461d40a sr=2604 arm=0 ipl=0
+[BELLATRIX:LIVE] pc=306d9a44 sr=0000 arm=0 ipl=0
+[BELLATRIX:LIVE] pc=3061edec sr=260d arm=0 ipl=0
+[BELLATRIX:LIVE] pc=306d9a86 sr=0004 arm=0 ipl=0
+[BELLATRIX:LIVE] pc=306d9ac4 sr=0004 arm=0 ipl=0
+[BELLATRIX:LIVE] pc=306d9a0e sr=0000 arm=0 ipl=0
+[BELLATRIX:LIVE] pc=306d9a38 sr=0000 arm=0 ipl=0
+[BELLATRIX:LIVE] pc=30624b8c sr=2604 arm=0 ipl=0
+[BELLATRIX:LIVE] pc=3062442c sr=0001 arm=0 ipl=0
+[BELLATRIX:LIVE] pc=3061ed58 sr=2604 arm=0 ipl=0
+[BELLATRIX:LIVE] pc=3061ed58 sr=2604 arm=0 ipl=0
+[BELLATRIX:LIVE] pc=306d9a72 sr=0000 arm=0 ipl=0
+[intc] still pending after 4 rounds: arm=00000000 gpu0=00000000 gpu1=00000400
+[intc] still pending after 4 rounds: arm=00000000 gpu0=00000200 gpu1=00000000
+[intc] still pending after 4 rounds: arm=00000000 gpu0=00000200 gpu1=00000000
+[intc] still pending after 4 rounds: arm=00000000 gpu0=00000200 gpu1=00000000
+[intc] still pending after 4 rounds: arm=00000000 gpu0=00000200 gpu1=00000000
+[BELLATRIX:LIVE] pc=3062443c sr=0004 arm=0 ipl=0
+[intc] still pending after 4 rounds: arm=00000000 gpu0=00000000 gpu1=00000400
+[BELLATRIX:LIVE] pc=306d9a0e sr=0000 arm=0 ipl=0
+[intc] still pending after 4 rounds: arm=00000000 gpu0=00000200 gpu1=00000000
+[intc] still pending after 4 rounds: arm=00000000 gpu0=00000200 gpu1=00000000
+[intc] still pending after 4 rounds: arm=00000000 gpu0=00000200 gpu1=00000000
+[intc] still pending after 4 rounds: arm=00000000 gpu0=00000200 gpu1=00000000
+[BELLATRIX:LIVE] pc=306d9a0e sr=0000 arm=0 ipl=0
+[BELLATRIX:RIGEL:CENSUS] frame=6000 256x256 pitch=4096 bg=00aaaaaa non-bg=0/1369 sum=54a363aa flags=08
+[BELLATRIX:LIVE] pc=0461d2b6 sr=2604 arm=0 ipl=0
+[BELLATRIX:LIVE] pc=306d9a64 sr=0000 arm=0 ipl=0
+[BELLATRIX:LIVE] pc=30624438 sr=0004 arm=0 ipl=0
+[BELLATRIX:LIVE] pc=306d9a86 sr=0004 arm=0 ipl=0
+[BELLATRIX:LIVE] pc=3062443c sr=0004 arm=0 ipl=0
+[BELLATRIX:LIVE] pc=3061edaa sr=2609 arm=0 ipl=0
+[intc] still pending after 4 rounds: arm=00000000 gpu0=00000000 gpu1=00000400
+[intc] still pending after 4 rounds: arm=00000000 gpu0=00000200 gpu1=00000000
+[BELLATRIX:LIVE] pc=3061f062 sr=2604 arm=0 ipl=0
+[BELLATRIX:LIVE] pc=306d9a86 sr=0004 arm=0 ipl=0
+[BELLATRIX:LIVE] pc=306d9a6a sr=0000 arm=0 ipl=0
+[BELLATRIX:LIVE] pc=043d64d0 sr=2600 arm=0 ipl=0
+[intc] still pending after 4 rounds: arm=00000000 gpu0=00000200 gpu1=00000000
+[BELLATRIX:LIVE] pc=043d652e sr=2604 arm=0 ipl=0
+[BELLATRIX:LIVE] pc=043d6e80 sr=2604 arm=0 ipl=0
+[BELLATRIX:LIVE] pc=043d6e80 sr=2604 arm=0 ipl=0
+[BELLATRIX:LIVE] pc=306d9ad6 sr=0004 arm=0 ipl=0
+[intc] still pending after 4 rounds: arm=00000000 gpu0=00000200 gpu1=00000000
+[BELLATRIX:LIVE] pc=3061f9ee sr=2600 arm=0 ipl=0
+[intc] still pending after 4 rounds: arm=00000000 gpu0=00000200 gpu1=00000000
+[BELLATRIX:LIVE] pc=3061edec sr=260d arm=0 ipl=0
+[BELLATRIX:LIVE] pc=3061edec sr=260d arm=0 ipl=0
+[BELLATRIX:LIVE] pc=3061ede0 sr=2608 arm=0 ipl=0
+[BELLATRIX:RIGEL:CENSUS] frame=7000 256x256 pitch=4096 bg=00aaaaaa non-bg=0/1369 sum=54a363aa flags=08
+[BELLATRIX:LIVE] pc=306d9a44 sr=0000 arm=0 ipl=0
+[BELLATRIX:LIVE] pc=306d9a86 sr=0004 arm=0 ipl=0
+[BELLATRIX:LIVE] pc=306d9a6a sr=0000 arm=0 ipl=0
+[BELLATRIX:LIVE] pc=3061f030 sr=2604 arm=0 ipl=0
+[intc] still pending after 4 rounds: arm=00000000 gpu0=00000000 gpu1=00000400
+[BELLATRIX:LIVE] pc=3062442c sr=0001 arm=0 ipl=0
+[BELLATRIX:LIVE] pc=3061edec sr=260d arm=0 ipl=0
+[BELLATRIX:LIVE] pc=3061f062 sr=2604 arm=0 ipl=0
+[BELLATRIX:LIVE] pc=306d99c8 sr=0000 arm=0 ipl=0
+[intc] still pending after 4 rounds: arm=00000000 gpu0=00000200 gpu1=00000400

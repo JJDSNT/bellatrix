@@ -1,0 +1,2 @@
+[1/1] error t_total=None t_workbench=None delta0=None error=1 other qemu-system process(es) running
+{"run": "2026-08-17T17:25:24Z", "label": "probe", "interval": 5.0, "timeout": 120.0, "icon_delta": 1500, "qemu": "8.2.2", "loadavg": 3.15, "other_qemus": 1, "verdict": "error", "error": "1 other qemu-system process(es) running"}

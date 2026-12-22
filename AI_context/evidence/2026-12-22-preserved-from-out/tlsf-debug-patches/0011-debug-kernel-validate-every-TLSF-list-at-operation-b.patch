@@ -1,0 +1,145 @@
+From a34dc2bab54292c6ba9ee11730c5531515ee1359 Mon Sep 17 00:00:00 2001
+From: Jaime Dias <jaimejosediasnt@gmail.com>
+Date: Fri, 14 Aug 2026 00:25:47 -0300
+Subject: [PATCH 11/19] debug(kernel): validate every TLSF list at operation
+ boundaries
+
+---
+ rom/kernel/tlsf.c | 69 +++++++++++++++++++++++++++++++++++++++++++++--
+ 1 file changed, 67 insertions(+), 2 deletions(-)
+
+diff --git a/rom/kernel/tlsf.c b/rom/kernel/tlsf.c
+index 7812fa3d4a..4415e4c39e 100644
+--- a/rom/kernel/tlsf.c
++++ b/rom/kernel/tlsf.c
+@@ -362,11 +362,15 @@ static void __attribute__((noreturn)) tlsf_fail_corruption(
+             next = block->free_node.next;
+         }
+ 
+-        bug("[Kernel:TLSF] free-list corruption at %s: mhe=%p requirements=0x%08lx tlsf=%p bucket=%ld/%ld block=%p size=%lu flags=0x%lx head=%p prev=%p next=%p task=%p\n",
++        struct Task *task = SysBase->ThisTask;
++
++        bug("[Kernel:TLSF] free-list corruption at %s: mhe=%p requirements=0x%08lx tlsf=%p bucket=%ld/%ld block=%p size=%lu flags=0x%lx head=%p prev=%p next=%p task=%p '%s' tdnest=%ld\n",
+             where, mhe,
+             mhe ? (ULONG)(IPTR)mhe->mhe_MemHeader.mh_First : 0,
+             tlsf, (LONG)fl, (LONG)sl, block, size, flags,
+-            head, prev, next, FindTask(NULL));
++            head, prev, next, task,
++            task && task->tc_Node.ln_Name ? task->tc_Node.ln_Name : "<unnamed>",
++            (LONG)SysBase->TDNestCnt);
+ 
+         /* Kickstart modules have no global KernelBase - look the base
+            up locally so the Krn stubs resolve on all architectures */
+@@ -484,6 +488,46 @@ static inline __attribute__((always_inline)) void INSERT_FREE_BLOCK(
+     SetBit(sl, &tlsf->slbitmap[fl]);
+ }
+ 
++/*
++ * ISSUE-0007 diagnostic: validate every free-list link at allocator
++ * boundaries, not only the bucket selected by the current request.  The
++ * intermittent failure otherwise remains latent until an unrelated request
++ * happens to visit the damaged bucket.
++ */
++static void tlsf_validate_all(struct MemHeaderExt *mhe, tlsf_t *tlsf,
++                              CONST_STRPTR where)
++{
++    unsigned long limit = tlsf->total_size / SIZE_ALIGN + 1;
++    unsigned long visited = 0;
++    int fl;
++    int sl;
++
++    for (fl = 0; fl < REAL_FLI; fl++)
++    {
++        for (sl = 0; sl < MAX_SLI; sl++)
++        {
++            bhdr_t *block = tlsf->matrix[fl][sl];
++            BOOL listed = block != NULL;
++            BOOL marked = (tlsf->slbitmap[fl] & (1UL << sl)) != 0;
++
++            if (listed != marked)
++                tlsf_fail_corruption(mhe, tlsf, where, block, fl, sl);
++
++            while (block)
++            {
++                if (++visited > limit ||
++                    !tlsf_validate_remove(tlsf, block, fl, sl))
++                    tlsf_fail_corruption(mhe, tlsf, where, block, fl, sl);
++                block = block->free_node.next;
++            }
++        }
++
++        if (!!tlsf->slbitmap[fl] !=
++            !!(tlsf->flbitmap & (1UL << fl)))
++            tlsf_fail_corruption(mhe, tlsf, where, NULL, fl, -1);
++    }
++}
++
+ #endif /* USE_MACROS */
+ 
+ void * tlsf_malloc(struct MemHeaderExt *mhe, IPTR size, ULONG *flags)
+@@ -491,6 +535,8 @@ void * tlsf_malloc(struct MemHeaderExt *mhe, IPTR size, ULONG *flags)
+     tlsf_t *tlsf = (tlsf_t *)mhe->mhe_UserData;
+     int fl, sl;
+     bhdr_t *b = NULL;
++    struct Task *entry_task;
++    BYTE entry_tdnest;
+ 
+     size = ROUNDUP(size);
+ 
+@@ -501,6 +547,10 @@ void * tlsf_malloc(struct MemHeaderExt *mhe, IPTR size, ULONG *flags)
+     if (((ULONG)(IPTR)mhe->mhe_MemHeader.mh_First) & MEMF_SEM_PROTECTED)
+         ObtainSemaphore((struct SignalSemaphore *)mhe->mhe_MemHeader.mh_Node.ln_Name);
+ 
++    entry_task = SysBase->ThisTask;
++    entry_tdnest = SysBase->TDNestCnt;
++    tlsf_validate_all(mhe, tlsf, "MALLOC entry");
++
+     /* Find the indices fl and sl for given size */
+     MAPPING_SEARCH(&size, &fl, &sl);
+ 
+@@ -556,6 +606,15 @@ void * tlsf_malloc(struct MemHeaderExt *mhe, IPTR size, ULONG *flags)
+     /* Next header */
+     bhdr_t *next = GET_NEXT_BHDR(b, GET_SIZE(b));
+ 
++    if (unlikely(SysBase->ThisTask != entry_task ||
++                 SysBase->TDNestCnt != entry_tdnest))
++    {
++        bug("[Kernel:TLSF] MALLOC switched inside allocator: entry_task=%p current_task=%p entry_tdnest=%ld current_tdnest=%ld block=%p bucket=%ld/%ld\n",
++            entry_task, SysBase->ThisTask, (LONG)entry_tdnest,
++            (LONG)SysBase->TDNestCnt, b, (LONG)fl, (LONG)sl);
++        __builtin_trap();
++    }
++
+     /* Remove the found block from the free list */
+     REMOVE_HEADER(mhe, tlsf, b, fl, sl);
+ 
+@@ -599,6 +658,8 @@ void * tlsf_malloc(struct MemHeaderExt *mhe, IPTR size, ULONG *flags)
+     tlsf->free_size -= GET_SIZE(b);
+     mhe->mhe_MemHeader.mh_Free = tlsf->free_size;
+ 
++    tlsf_validate_all(mhe, tlsf, "MALLOC exit");
++
+     if (((ULONG)(IPTR)mhe->mhe_MemHeader.mh_First) & MEMF_SEM_PROTECTED)
+         ReleaseSemaphore((struct SignalSemaphore *)mhe->mhe_MemHeader.mh_Node.ln_Name);
+ 
+@@ -865,6 +926,8 @@ void tlsf_freevec(struct MemHeaderExt * mhe, APTR ptr)
+     if (sem_protected)
+         ObtainSemaphore((struct SignalSemaphore *)mhe->mhe_MemHeader.mh_Node.ln_Name);
+ 
++    tlsf_validate_all(mhe, tlsf, "FREE entry");
++
+     if (unlikely(!tlsf_block_in_area(tlsf, fb)))
+         tlsf_fail_corruption(mhe, tlsf, "FREE outside TLSF area", fb, -1, -1);
+ 
+@@ -896,6 +959,8 @@ void tlsf_freevec(struct MemHeaderExt * mhe, APTR ptr)
+         INSERT_FREE_BLOCK(mhe, tlsf, fb);
+     }
+ 
++    tlsf_validate_all(mhe, tlsf, "FREE exit");
++
+     if (sem_protected)
+         ReleaseSemaphore((struct SignalSemaphore *)mhe->mhe_MemHeader.mh_Node.ln_Name);
+ 
+-- 
+2.43.0
+
